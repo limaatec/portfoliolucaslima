@@ -44,16 +44,6 @@ portfoliolucas/
 
 ---
 
-## Projetos em destaque
-
-| Projeto | Descrição | Screenshot |
-| --- | --- | --- |
-| [Site Clínica Médica MP](https://clinicamedicamp.com.br) | Site institucional com especialidades, equipe e agendamento | Gerado ao vivo via [microlink.io](https://microlink.io) |
-| [Mega Cartuchos Papelaria](https://megacartuchospapelaria.com.br) | Site estático institucional, otimizado para SEO | Gerado ao vivo via [microlink.io](https://microlink.io) |
-| [Cardápio Digital Lanchonete Pampas](https://lanchonetepampas.pages.dev) | Cardápio multipágina com carrinho e pedido via WhatsApp | `img/lanchonetepampas.png` |
-
-Os dois primeiros cards usam a API do **microlink.io** para gerar a miniatura do site em tempo real, sem depender de um screenshot manual salvo no repositório.
-
 ---
 
 ## Funcionalidades
@@ -105,6 +95,7 @@ Os dois primeiros cards usam a API do **microlink.io** para gerar a miniatura do
 1. Faça upload de todos os arquivos na raiz do domínio `portfolio.limaatec.com.br`
 2. O Cloudflare já serve HTTPS — PWA e Service Worker funcionam na primeira visita
 3. Após cada deploy: **Cloudflare → Caching → Purge Everything**
+4. Após uns meses de pratica com o desenvolvimento estudei e estou aplicando o versionamento em meus projetos!
 
 ---
 
