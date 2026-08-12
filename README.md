@@ -10,18 +10,24 @@ Portfólio pessoal desenvolvido com HTML5, CSS3 e JavaScript puro — sem framew
 
 ```text
 portfoliolucas/
-├── index.html              # Estrutura e conteúdo da página
-├── style.css               # Estilos e responsividade
-├── script.js               # Interações e animações
-├── manifest.json           # Configuração do PWA
-├── sw.js                   # Service Worker (cache offline)
-├── favicon.svg             # Ícone da aba (32×32) — <LV/>
-├── icon-512.svg            # Ícone do app instalável (512×512)
-├── og-image.svg            # Template para imagem Open Graph (1200×630)
-├── portfolio.png           # Screenshot do portfólio — 600×338px (providenciar)
-├── igreja-messianica.png   # Screenshot da landing page IMMB — 600×338px (providenciar)
-├── curriculo.pdf           # Currículo para download (link no footer)
-└── README.md               # Este arquivo
+├── index.html                  # Estrutura e conteúdo da página
+├── css/
+│   └── style.css                # Estilos e responsividade
+├── js/
+│   └── script.js                 # Interações e animações
+├── img/
+│   ├── logo.png                  # Favicon / logo da navbar
+│   ├── logo-lucas-lima.png       # Logo em alta resolução
+│   ├── icon-512.png               # Ícone do app instalável (512×512)
+│   ├── og-image.png               # Imagem Open Graph (1200×630)
+│   ├── perfil.webp                # Foto usada na seção "Sobre mim"
+│   ├── lanchonetepampas.png       # Screenshot do projeto Lanchonete Pampas
+│   └── CV LUCAS LIMA.pdf          # Currículo para download (link em Contato)
+├── manifest.json                # Configuração do PWA
+├── sw.js                         # Service Worker (cache offline)
+├── robots.txt                    # Diretivas para crawlers
+├── sitemap.xml                   # Sitemap para SEO
+└── README.md                     # Este arquivo
 ```
 
 ---
@@ -30,10 +36,23 @@ portfoliolucas/
 
 | Seção | Descrição |
 | --- | --- |
-| **Hero** | Abertura com nome, efeito typewriter e botões de ação |
+| **Hero** | Abertura com nome, efeito typewriter e botões de ação (GitHub, LinkedIn) |
 | **Sobre mim** | 3 parágrafos com personalidade — quem é, o que faz, o que o move |
-| **Projetos** | Cards com screenshot, descrição, tags e links (ver ao vivo + GitHub) |
-| **Contato** | 4 ícones clicáveis: WhatsApp, E-mail, LinkedIn, GitHub |
+| **Habilidades** | 5 blocos recolhíveis (`<details>`): Suporte e Infraestrutura de TI, Desenvolvimento de Software, Administrativo & Design, Certificação em Montagem e Manutenção de Computadores, Idiomas |
+| **Projetos** | Cards com screenshot, descrição, tags e link "Ver projeto" |
+| **Contato** | 5 ícones clicáveis: WhatsApp, Instagram, E-mail, LinkedIn, GitHub — mais botão de download do currículo |
+
+---
+
+## Projetos em destaque
+
+| Projeto | Descrição | Screenshot |
+| --- | --- | --- |
+| [Site Clínica Médica MP](https://clinicamedicamp.com.br) | Site institucional com especialidades, equipe e agendamento | Gerado ao vivo via [microlink.io](https://microlink.io) |
+| [Mega Cartuchos Papelaria](https://megacartuchospapelaria.com.br) | Site estático institucional, otimizado para SEO | Gerado ao vivo via [microlink.io](https://microlink.io) |
+| [Cardápio Digital Lanchonete Pampas](https://lanchonetepampas.pages.dev) | Cardápio multipágina com carrinho e pedido via WhatsApp | `img/lanchonetepampas.png` |
+
+Os dois primeiros cards usam a API do **microlink.io** para gerar a miniatura do site em tempo real, sem depender de um screenshot manual salvo no repositório.
 
 ---
 
@@ -44,8 +63,8 @@ portfoliolucas/
 - **Hero:** elementos entram em sequência via CSS `@keyframes` com `animation-delay` crescente
 - **Typewriter:** alterna entre três textos usando `setTimeout` recursivo
 - **Scroll reveal:** seções entram com `translateY` + `opacity` via `IntersectionObserver` — executa apenas uma vez
-- **Stagger interno:** cards de Projetos aparecem com 150ms de delay entre eles
-- **Navbar ativa:** link do menu da seção visível recebe `.active` via `IntersectionObserver` com `rootMargin`
+- **Stagger interno:** cards de Projetos e blocos de Habilidades aparecem com 150ms de delay entre eles
+- **Navbar ativa:** link do menu da seção visível recebe `.active` via cálculo de scroll (`updateActiveLink`)
 
 ### UI
 
@@ -54,6 +73,7 @@ portfoliolucas/
 - Logo clicável que retorna ao hero
 - Seta animada no hero que navega para `#sobre`
 - Hamburger menu no mobile com animação ☰ → ✕ e botão CTA WhatsApp
+- **Modal/lightbox:** clique em qualquer screenshot de projeto abre a imagem ampliada (fecha com clique fora, botão ou `Esc`)
 
 ### PWA
 
@@ -64,8 +84,9 @@ portfoliolucas/
 ### SEO / Compartilhamento
 
 - `<meta name="description">` para buscadores
-- Open Graph tags para prévia no WhatsApp e redes sociais
-- Imagem OG: `og-perfil.png` na raiz (gerar a partir de `og-image.svg`)
+- Open Graph e Twitter Card para prévia no WhatsApp e redes sociais (`img/og-image.png`)
+- Dados estruturados Schema.org (`Person`) no `<head>` para exibição de logo nos resultados do Google
+- `robots.txt` e `sitemap.xml` na raiz
 
 ---
 
@@ -82,19 +103,8 @@ portfoliolucas/
 ## Deploy (Cloudflare)
 
 1. Faça upload de todos os arquivos na raiz do domínio `portfolio.limaatec.com.br`
-2. Adicione `portfolio.png` e `igreja-messianica.png` (600×338px cada)
-3. Adicione `og-perfil.png` (1200×630px, gerado a partir de `og-image.svg`)
-4. O Cloudflare já serve HTTPS — PWA e Service Worker funcionam na primeira visita
-5. Após cada deploy: **Cloudflare → Caching → Purge Everything**
-
----
-
-## Pendências
-
-- [ ] Adicionar `portfolio.png` — screenshot do portfólio (600×338px)
-- [ ] Adicionar `igreja-messianica.png` — screenshot da landing page (600×338px)
-- [ ] Adicionar `og-perfil.png` — imagem para compartilhamento (1200×630px)
-- [ ] Substituir `href="#"` no "Ver projeto" da Landing Page IMMB pelo link ao vivo
+2. O Cloudflare já serve HTTPS — PWA e Service Worker funcionam na primeira visita
+3. Após cada deploy: **Cloudflare → Caching → Purge Everything**
 
 ---
 
@@ -102,4 +112,4 @@ portfoliolucas/
 
 **Lucas Lima** — Desenvolvedor Web
 
-[LinkedIn](https://www.linkedin.com/in/lucasviniguimalima) · [GitHub](https://github.com/lucasviniguimalima-stack) · lucasviniguimalima@gmail.com
+[LinkedIn](https://www.linkedin.com/in/limaatec) · [GitHub](https://github.com/limaatec) · lucasviniguimalima@gmail.com

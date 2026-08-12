@@ -1,4 +1,4 @@
-const CACHE = 'portfolio-v10';
+const CACHE = 'portfolio-v11';
 const FILES = [
     '/',
     '/index.html',
@@ -7,7 +7,7 @@ const FILES = [
     '/manifest.json',
     '/img/logo.png',
     '/img/icon-512.png',
-    '/img/curriculo-lucas-lima.pdf',
+    '/img/CV LUCAS LIMA.pdf',
     '/img/og-image.png',
     '/img/perfil.webp',
     '/img/lanchonetepampas.png'
