@@ -1,6 +1,6 @@
 # Lucas Lima | Portfólio
 
-Portfólio pessoal desenvolvido com HTML5, CSS3 e JavaScript puro — sem frameworks, sem dependências de build. Design dark com tema neon azul e suporte a PWA.
+Portfólio pessoal desenvolvido com HTML5, CSS3 e JavaScript. Design dark com tema neon azul e suporte a PWA.
 
 **URL de produção:** <https://portfolio.limaatec.com.br>
 
