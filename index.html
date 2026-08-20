@@ -55,8 +55,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Orbitron:wght@500&display=swap" rel="stylesheet">
 
-    <!-- Font Awesome — ícones de contato e projetos -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Font Awesome — ícones de contato e projetos.
+         Carregado sem bloquear o render: baixa em paralelo com prioridade baixa
+         e só vira stylesheet "all" quando termina (via onload). O <noscript>
+         cobre o caso raro de JS desabilitado. -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" as="style">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
 
     <link rel="stylesheet" href="css/style.css">
 
@@ -87,7 +92,7 @@
     <header class="navbar">
         <nav aria-label="Navegação principal">
             <a href="#hero" class="logo" aria-label="Ir para o início">
-                <img src="img/logo.png" alt="logo" class="logo-img">
+                <img src="img/logo.png" alt="logo" class="logo-img" width="160" height="160">
             </a>
 
             <!-- Botão hamburger — visível apenas no mobile -->
@@ -119,7 +124,7 @@
             <p class="hero-greeting">Olá, eu sou</p>
             <h1 class="hero-name">Lucas Lima</h1>
             <!-- Typewriter — textos alternados via JavaScript -->
-            <p class="hero-role"><span class="typewriter"></span><span class="cursor">|</span></p>
+            <p class="hero-role"><span class="typewriter">Desenvolvedor Web em ascensão</span><span class="cursor">|</span></p>
             <div class="hero-cta">
                 <a href="https://github.com/limaatec" target="_blank" rel="noopener noreferrer" class="btn-secondary">
                     <i class="fa-brands fa-github"></i> GitHub
@@ -143,7 +148,7 @@
             <h2 class="glow-text">Sobre mim</h2>
             <div class="sobre-content">
                 <div class="sobre-photo-wrap">
-                    <img src="img/perfil.webp" alt="Foto de Lucas Lima" class="sobre-photo">
+                    <img src="img/perfil.webp" alt="Foto de Lucas Lima" class="sobre-photo" width="380" height="380">
                 </div>
                 <div class="sobre-text">
                     <p>Me chamo Lucas Lima, sou técnico em Informática pelo IFMT e atualmente curso Análise e Desenvolvimento de Sistemas na Uninter. Essa base técnica me deu contato com programação, redes, banco de dados, software e hardware, mas foi quebrando a cabeça com HTML, CSS e JavaScript por conta própria que entendi onde eu quero chegar.</p>
@@ -236,7 +241,7 @@
 
                 <!-- Card: Cardápio Digital Lanchonete Pampas -->
                 <article class="project-card" data-animate>
-                    <img src="img/lanchonetepampas.png" alt="Screenshot do Cardápio Digital Lanchonete Pampas" class="project-img">
+                    <img src="img/lanchonetepampas.webp" alt="Screenshot do Cardápio Digital Lanchonete Pampas" class="project-img" width="900" height="511" loading="lazy">
                     <div class="project-body">
                         <h3>Cardápio Digital Lanchonete Pampas</h3>
                         <p>Cardápio digital multipágina com carrinho de itens, finalização de pedido via WhatsApp e localização da loja.</p>

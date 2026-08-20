@@ -21,7 +21,7 @@ portfoliolucas/
 │   ├── icon-512.png               # Ícone do app instalável (512×512)
 │   ├── og-image.png               # Imagem Open Graph (1200×630)
 │   ├── perfil.webp                # Foto usada na seção "Sobre mim"
-│   ├── lanchonetepampas.png       # Screenshot do projeto Lanchonete Pampas
+│   ├── lanchonetepampas.webp      # Screenshot do projeto Lanchonete Pampas
 │   └── CV LUCAS LIMA.pdf          # Currículo para download (link em Contato)
 ├── manifest.json                # Configuração do PWA
 ├── sw.js                         # Service Worker (cache offline)
@@ -41,8 +41,6 @@ portfoliolucas/
 | **Habilidades** | 5 blocos recolhíveis (`<details>`): Suporte e Infraestrutura de TI, Desenvolvimento de Software, Administrativo & Design, Certificação em Montagem e Manutenção de Computadores, Idiomas |
 | **Projetos** | Cards com screenshot, descrição, tags e link "Ver projeto" |
 | **Contato** | 5 ícones clicáveis: WhatsApp, Instagram, E-mail, LinkedIn, GitHub — mais botão de download do currículo |
-
----
 
 ---
 

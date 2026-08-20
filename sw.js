@@ -1,4 +1,4 @@
-const CACHE = 'portfolio-v11';
+const CACHE = 'portfolio-v12';
 const FILES = [
     '/',
     '/index.html',
@@ -10,7 +10,7 @@ const FILES = [
     '/img/CV LUCAS LIMA.pdf',
     '/img/og-image.png',
     '/img/perfil.webp',
-    '/img/lanchonetepampas.png'
+    '/img/lanchonetepampas.webp'
 ];
 
 self.addEventListener('install', (e) => {

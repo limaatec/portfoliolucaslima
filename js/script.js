@@ -43,8 +43,10 @@ if (hamburger && navList) {
 const roles = ['Desenvolvedor Web em ascensão', 'Entusiasta de Front-end', 'Apaixonado por Tecnologia'];
 
 let roleIndex = 0;    // índice do texto atual na array (começa no primeiro)
-let charIndex = 0;    // quantos caracteres estão sendo exibidos no momento
-let deleting  = false; // controla se está digitando (false) ou apagando (true)
+// O primeiro texto já vem pronto no HTML (evita atrasar a LCP esperando o JS
+// "digitar" o que poderia já estar na tela desde o primeiro paint).
+let charIndex = roles[0].length;
+let deleting  = true; // começa apagando o texto pré-renderizado
 
 // Seleciona o elemento HTML onde o texto será exibido
 const typeEl = document.querySelector('.typewriter');
@@ -80,8 +82,9 @@ function type() {
     setTimeout(type, deleting ? 45 : 85);
 }
 
-// Inicia o typewriter após 1,2s — dá tempo do hero aparecer na tela antes de começar
-if (typeEl) setTimeout(type, 1200);
+// Primeira troca de texto — mesma pausa usada entre uma palavra e outra,
+// como se o texto pré-renderizado já tivesse acabado de ser "digitado".
+if (typeEl) setTimeout(type, 2200);
 
 // ============================================================
 // SCROLL REVEAL — animação de entrada das seções
