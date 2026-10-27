@@ -9,10 +9,16 @@
 
     <!-- =====================================================
          SEO — título e descrição (Google e compartilhamentos)
+         Título com até 60 caracteres e descrição com até 160,
+         senão o Google corta o texto no resultado da busca.
          ===================================================== -->
-    <title>Lucas Lima | Desenvolvedor Front-End</title>
-    <meta name="description" content="Portfólio de Lucas Lima, desenvolvedor web focado em front-end com HTML, CSS e JavaScript.">
+    <title>Lucas Lima | Estudante de TI e Front-End</title>
+    <meta name="description" content="Lucas Lima, técnico em Informática e estudante de ADS. Busco estágio em TI: front-end, dados e desenvolvimento de software. Veja meus projetos.">
     <meta name="author" content="Lucas Lima">
+    <!-- index, follow = pode indexar e seguir os links;
+         max-image-preview:large = libera prévia grande de imagens -->
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <!-- canonical = endereço oficial da página (sempre com a barra no fim) -->
     <link rel="canonical" href="https://portfolio.limaatec.com.br/">
 
     <!-- =====================================================
@@ -29,24 +35,27 @@
     <!-- =====================================================
          OPEN GRAPH — prévia no WhatsApp, Facebook, Telegram
          ===================================================== -->
+    <!-- Título e descrição iguais aos de cima, para a prévia bater com o Google.
+         A imagem tem 1200x630 e ~60 KB (o WhatsApp ignora imagens muito pesadas).
+         og:url precisa ser IGUAL ao canonical, inclusive a barra no fim. -->
     <meta property="og:type"        content="website">
-    <meta property="og:title"       content="Lucas Lima | Desenvolvedor Front-End">
-    <meta property="og:description" content="Portfólio de Lucas Lima, desenvolvedor web focado em front-end com HTML, CSS e JavaScript.">
-    <meta property="og:image"       content="https://portfolio.limaatec.com.br/img/og-image.png">
-    <meta property="og:image:type"  content="image/png">
+    <meta property="og:title"       content="Lucas Lima | Estudante de TI e Front-End">
+    <meta property="og:description" content="Lucas Lima, técnico em Informática e estudante de ADS. Busco estágio em TI: front-end, dados e desenvolvimento de software. Veja meus projetos.">
+    <meta property="og:image"       content="https://portfolio.limaatec.com.br/img/og-image.jpg">
+    <meta property="og:image:type"  content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt"   content="Lucas Lima, Desenvolvedor Front-End">
-    <meta property="og:url"         content="https://portfolio.limaatec.com.br">
+    <meta property="og:image:alt"   content="Logo de Lucas Lima, estudante de TI e desenvolvedor front-end">
+    <meta property="og:url"         content="https://portfolio.limaatec.com.br/">
     <meta property="og:locale"      content="pt_BR">
     <meta property="og:site_name"   content="Lucas Lima | Portfólio">
 
     <!-- Twitter Card (também lido pelo WhatsApp e Telegram) -->
     <meta name="twitter:card"        content="summary_large_image">
-    <meta name="twitter:title"       content="Lucas Lima | Desenvolvedor Front-End">
-    <meta name="twitter:description" content="Portfólio de Lucas Lima, desenvolvedor web focado em front-end com HTML, CSS e JavaScript.">
-    <meta name="twitter:image"       content="https://portfolio.limaatec.com.br/img/og-image.png">
-    <meta name="twitter:image:alt"   content="Lucas Lima, Desenvolvedor Front-End">
+    <meta name="twitter:title"       content="Lucas Lima | Estudante de TI e Front-End">
+    <meta name="twitter:description" content="Lucas Lima, técnico em Informática e estudante de ADS. Busco estágio em TI: front-end, dados e desenvolvimento de software. Veja meus projetos.">
+    <meta name="twitter:image"       content="https://portfolio.limaatec.com.br/img/og-image.jpg">
+    <meta name="twitter:image:alt"   content="Logo de Lucas Lima, estudante de TI e desenvolvedor front-end">
 
     <!-- =====================================================
          FONTES — preconnect acelera o carregamento
@@ -66,20 +75,51 @@
     <link rel="stylesheet" href="css/style.css">
 
     <!-- =====================================================
-         DADOS ESTRUTURADOS — diz ao Google qual logo exibir
-         nas pesquisas (Schema.org)
+         DADOS ESTRUTURADOS (Schema.org / JSON-LD)
+         Explicam ao Google, em formato de dados, quem é a pessoa
+         e qual é o site. O "@graph" junta os dois blocos:
+         - Person:  quem sou, foto, perfis (sameAs), onde estudei
+                    (alumniOf) e o que conheço (knowsAbout).
+         - WebSite: nome, endereço e idioma do site; o "about"
+                    aponta para a Person pelo "@id".
+         JSON não aceita comentários, por isso a explicação fica aqui.
+         Por privacidade, NÃO coloque telefone, e-mail ou endereço.
          ===================================================== -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Lucas Lima",
-        "url": "https://portfolio.limaatec.com.br",
-        "logo": "https://portfolio.limaatec.com.br/img/icon-512.png",
-        "jobTitle": "Desenvolvedor Web Front-End",
-        "sameAs": [
-            "https://github.com/limaatec",
-            "https://www.linkedin.com/in/limaatec"
+        "@graph": [
+            {
+                "@type": "Person",
+                "@id": "https://portfolio.limaatec.com.br/#pessoa",
+                "name": "Lucas Lima",
+                "jobTitle": "Estudante de TI e Desenvolvedor Front-End",
+                "url": "https://portfolio.limaatec.com.br/",
+                "image": "https://portfolio.limaatec.com.br/img/perfil.webp",
+                "sameAs": [
+                    "https://github.com/limaatec",
+                    "https://www.linkedin.com/in/limaatec"
+                ],
+                "alumniOf": [
+                    {
+                        "@type": "EducationalOrganization",
+                        "name": "IFMT (Instituto Federal de Mato Grosso)"
+                    },
+                    {
+                        "@type": "EducationalOrganization",
+                        "name": "Uninter"
+                    }
+                ],
+                "knowsAbout": ["HTML", "CSS", "JavaScript", "SEO", "Front-end", "SQL"]
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://portfolio.limaatec.com.br/#site",
+                "name": "Lucas Lima | Portfólio",
+                "url": "https://portfolio.limaatec.com.br/",
+                "inLanguage": "pt-BR",
+                "about": { "@id": "https://portfolio.limaatec.com.br/#pessoa" }
+            }
         ]
     }
     </script>

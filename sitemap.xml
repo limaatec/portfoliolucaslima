@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Sitemap: lista as páginas do site para o Google.
+     Atualize o <lastmod> (AAAA-MM-DD) sempre que mudar o conteúdo. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://portfolio.limaatec.com.br/</loc>
+        <lastmod>2026-10-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>1.0</priority>
     </url>
