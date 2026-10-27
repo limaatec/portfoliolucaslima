@@ -88,225 +88,318 @@
 
     <!-- ============================================================
          NAVBAR — barra de navegação fixa no topo
+         A ordem dos links segue a ordem das seções na página.
+         Projetos vem primeiro porque é o que o recrutador quer ver.
     ============================================================ -->
     <header class="navbar">
-        <nav aria-label="Navegação principal">
+        <nav aria-label="Principal">
             <a href="#hero" class="logo" aria-label="Ir para o início">
-                <img src="img/logo.png" alt="logo" class="logo-img" width="160" height="160">
+                <img src="img/logo.png" alt="" class="logo-img" width="160" height="160">
             </a>
 
-            <!-- Botão hamburger — visível apenas no mobile -->
-            <button class="hamburger" aria-label="Abrir menu" aria-expanded="false">
+            <!-- Botão hamburger — visível apenas no mobile.
+                 aria-controls liga o botão à lista que ele abre/fecha. -->
+            <button class="hamburger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
 
-            <ul class="nav-links">
-                <li><a href="#sobre">Sobre mim</a></li>
-                <li><a href="#habilidades">Habilidades</a></li>
+            <ul class="nav-links" id="menu-principal">
                 <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#habilidades">Habilidades</a></li>
+                <li><a href="#formacao">Formação</a></li>
+                <li><a href="#sobre">Sobre</a></li>
                 <li><a href="#contato">Contato</a></li>
-                <!-- Botão CTA do WhatsApp — visível apenas no mobile -->
+                <!-- Botão destacado "Baixar CV" — aparece no desktop e no mobile -->
                 <li class="nav-cta-item">
-                    <a href="https://wa.me/5565999408781?text=Ol%C3%A1%20Lucas,%20vi%20seu%20portf%C3%B3lio!%20Gostaria%20de%20saber%20mais%20sobre%20voc%C3%AA!"
-                       target="_blank" rel="noopener noreferrer" class="nav-cta">WhatsApp</a>
+                    <a href="img/cv-lucas-lima.pdf" download class="nav-cta">Baixar CV</a>
                 </li>
             </ul>
         </nav>
     </header>
 
     <!-- ============================================================
-         HERO — primeira tela com nome e chamada para ação
-    ============================================================ -->
-    <section id="hero" class="hero">
-        <div class="hero-content">
-            <p class="hero-greeting">Olá, eu sou</p>
-            <h1 class="hero-name">Lucas Lima</h1>
-            <!-- Typewriter — textos alternados via JavaScript -->
-            <p class="hero-role"><span class="typewriter">Desenvolvedor Web em ascensão</span><span class="cursor">|</span></p>
-            <div class="hero-cta">
-                <a href="https://github.com/limaatec" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-                    <i class="fa-brands fa-github"></i> GitHub
-                </a>
-                <a href="https://www.linkedin.com/in/limaatec" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-                    <i class="fa-brands fa-linkedin"></i> LinkedIn
-                </a>
-            </div>
-            <!-- Nudge leve para quem não percebe que dá pra rolar a página -->
-            <a href="#sobre" class="hero-more">Ver website completo <i class="fa-solid fa-chevron-down"></i></a>
-        </div>
-    </section>
-
-    <!-- ============================================================
          CONTEÚDO PRINCIPAL
+         O <main> começa no hero: é o primeiro conteúdo da página.
     ============================================================ -->
-    <main class="container">
+    <main id="conteudo" tabindex="-1">
 
-        <!-- SOBRE MIM -->
-        <section id="sobre" class="section-card hidden">
-            <h2 class="glow-text">Sobre mim</h2>
-            <div class="sobre-content">
-                <div class="sobre-photo-wrap">
-                    <img src="img/perfil.webp" alt="Foto de Lucas Lima" class="sobre-photo" width="380" height="380">
-                </div>
-                <div class="sobre-text">
-                    <p>Me chamo Lucas Lima, sou técnico em Informática pelo IFMT e atualmente curso Análise e Desenvolvimento de Sistemas na Uninter. Essa base técnica me deu contato com programação, redes, banco de dados, software e hardware, mas foi quebrando a cabeça com HTML, CSS e JavaScript por conta própria que entendi onde eu quero chegar.</p>
-                    <p>Atualmente estou com o foco no front-end: construindo projetos do zero, estudando e tentando escrever código cada vez melhor. Sem framework por enquanto, quero entender bem o básico antes de subir a complexidade. Aos poucos vou colocando meus projetos aqui.</p>
-                    <p>Também atuo como técnico de TI freelancer, prestando suporte de hardware e software, configurando sistemas Windows e Linux e aplicando rotinas de segurança da informação como backup, recuperação de arquivos e remoção de malwares. Gosto de resolver aquele problema esquisito que ninguém sabe explicar, mas que o pessoal de TI entende. Estou aberto a oportunidades onde eu possa aprender na prática e crescer junto com um time.</p>
-                </div>
-            </div>
-        </section>
+        <!-- ========================================================
+             HERO — primeira tela: quem sou, o que busco e 2 ações
+        ======================================================== -->
+        <section id="hero" class="hero" aria-labelledby="hero-titulo">
+            <div class="hero-content">
+                <p class="hero-greeting">Olá, eu sou</p>
+                <h1 id="hero-titulo" class="hero-name">Lucas Lima</h1>
 
-        <!-- HABILIDADES -->
-        <section id="habilidades" class="section-card hidden">
-            <h2 class="glow-text">Habilidades</h2>
-            <p class="skills-intro">O que já coloquei em prática em cada área.</p>
-            <div class="skills-list">
+                <!-- Linha de cargo FIXA no HTML (Google e leitores de tela leem
+                     o texto completo). O cursor "|" é só enfeite, por isso aria-hidden. -->
+                <p class="hero-role">Estudante de TI | Front-End | Em busca de estágio<span class="cursor" aria-hidden="true">|</span></p>
 
-                <details class="skill-item" data-animate>
-                    <summary>Suporte e Infraestrutura de TI</summary>
-                    <p>Diagnóstico e reparo de hardware (troca de componentes, upgrade de SSD e memória RAM, higienização preventiva), instalação e otimização de sistemas Windows e Linux, rotinas de backup e recuperação de arquivos e remoção ativa de malwares. Também faço consultoria e treinamento para usuários finais sobre boas práticas de segurança digital.</p>
-                </details>
+                <p class="hero-subtitle">Desenvolvo sites responsivos com HTML, CSS e JavaScript puros e quero crescer em front-end, back-end, dados, IA e engenharia de software.</p>
 
-                <details class="skill-item" data-animate>
-                    <summary>Desenvolvimento de Software</summary>
-                    <p>HTML5, CSS3 e JavaScript (ES6+) aplicados na criação de landing pages e sites institucionais responsivos, do zero e sem frameworks. Uso Git para controle de versão e tenho noções básicas de SQL para manipulação de dados.</p>
-                </details>
+                <!-- Chips de interesse — só leitura, mostram as áreas que busco -->
+                <ul class="tag-list hero-chips" aria-label="Áreas de interesse">
+                    <li>Front-end</li>
+                    <li>Back-end</li>
+                    <li>Dados</li>
+                    <li>Engenharia de Dados</li>
+                    <li>IA</li>
+                    <li>Engenharia de Software</li>
+                </ul>
 
-                <details class="skill-item" data-animate>
-                    <summary>Administrativo &amp; Design</summary>
-                    <p>Digitalização e automação de rotinas administrativas com Excel, reduzindo o tempo de conferência de documentos. Criação de materiais e identidade visual para comunicação interna e externa, além de suporte técnico local a colaboradores.</p>
-                </details>
+                <!-- Selo de disponibilidade -->
+                <!-- CONFIRMAR: modalidade (presencial, híbrido ou remoto), se quiser acrescentar. -->
+                <p class="hero-badge"><span class="hero-badge__dot" aria-hidden="true"></span>Disponível para estágio</p>
 
-                <details class="skill-item" data-animate>
-                    <summary>Certificação: Montagem e Manutenção de Computadores</summary>
-                    <p>Curso concluído com foco em instalação de sistema operacional, montagem completa de computadores e diagnóstico de falhas de hardware.</p>
-                </details>
-
-                <details class="skill-item" data-animate>
-                    <summary>Idiomas</summary>
-                    <p>Inglês para tecnologia e comunicação básica, em andamento pela Fluency Academy.</p>
-                </details>
-
-            </div>
-        </section>
-
-        <!-- PROJETOS -->
-        <section id="projetos" class="section-card hidden">
-            <h2 class="glow-text">Projetos</h2>
-            <div class="projects-grid">
-
-                <!-- Card: Site Clínica Médica MP -->
-                <!-- Miniatura ao vivo do link via microlink.io (sem depender de screenshot manual) -->
-                <article class="project-card" data-animate>
-                    <img src="https://api.microlink.io/?url=https%3A%2F%2Fclinicamedicamp.com.br&amp;screenshot=true&amp;meta=false&amp;embed=screenshot.url"
-                         alt="Screenshot do Site Clínica Médica MP" class="project-img" loading="lazy">
-                    <div class="project-body">
-                        <h3>Site Clínica Médica MP</h3>
-                        <p>Site institucional para clínica médica com informações sobre especialidades, equipe e agendamento de consultas.</p>
-                        <div class="project-tags">
-                            <span>HTML5</span>
-                            <span>CSS3</span>
-                            <span>JavaScript</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://clinicamedicamp.com.br" target="_blank" rel="noopener noreferrer" class="project-link">
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver projeto
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Card: Mega Cartuchos Papelaria -->
-                <article class="project-card" data-animate>
-                    <img src="https://api.microlink.io/?url=https%3A%2F%2Fmegacartuchospapelaria.com.br&amp;screenshot=true&amp;meta=false&amp;embed=screenshot.url"
-                         alt="Screenshot do Site Mega Cartuchos Papelaria" class="project-img" loading="lazy">
-                    <div class="project-body">
-                        <h3>Mega Cartuchos Papelaria</h3>
-                        <p>Site estático institucional para papelaria, apresentando produtos e serviços, com otimização para SEO e indexação no Google.</p>
-                        <div class="project-tags">
-                            <span>HTML5</span>
-                            <span>CSS3</span>
-                            <span>JavaScript</span>
-                            <span>SEO</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://megacartuchospapelaria.com.br" target="_blank" rel="noopener noreferrer" class="project-link">
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver projeto
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Card: Cardápio Digital Lanchonete Pampas -->
-                <article class="project-card" data-animate>
-                    <img src="img/lanchonetepampas.webp" alt="Screenshot do Cardápio Digital Lanchonete Pampas" class="project-img" width="900" height="511" loading="lazy">
-                    <div class="project-body">
-                        <h3>Cardápio Digital Lanchonete Pampas</h3>
-                        <p>Cardápio digital multipágina com carrinho de itens, finalização de pedido via WhatsApp e localização da loja.</p>
-                        <div class="project-tags">
-                            <span>HTML5</span>
-                            <span>CSS3</span>
-                            <span>JavaScript</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://lanchonetepampas.pages.dev" target="_blank" rel="noopener noreferrer" class="project-link">
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver projeto
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-            </div>
-            <p class="em-breve">Em breve mais projetos</p>
-        </section>
-
-        <!-- CONTATO -->
-        <section id="contato" class="section-card hidden">
-            <h2 class="glow-text">Contato</h2>
-            <p class="contact-intro">Quer conversar? Me encontra por aqui.</p>
-            <address>
-                <div class="contact-icons">
-                    <a href="https://wa.me/5565999408781?text=Ol%C3%A1%20Lucas,%20vi%20seu%20portf%C3%B3lio!%20Gostaria%20de%20saber%20mais%20sobre%20voc%C3%AA!"
-                       target="_blank" rel="noopener noreferrer"
-                       class="contact-icon" aria-label="WhatsApp">
-                        <i class="fa-brands fa-whatsapp"></i>
-                    </a>
-                    <a href="https://www.instagram.com/lucasvinicius_1804"
-                       target="_blank" rel="noopener noreferrer"
-                       class="contact-icon" aria-label="Instagram">
-                        <i class="fa-brands fa-instagram"></i>
-                    </a>
-                    <a href="mailto:lucasviniguimalima@gmail.com"
-                       class="contact-icon" aria-label="E-mail">
-                        <i class="fa-solid fa-envelope"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/limaatec"
-                       target="_blank" rel="noopener noreferrer"
-                       class="contact-icon" aria-label="LinkedIn">
-                        <i class="fa-brands fa-linkedin"></i>
-                    </a>
-                    <a href="https://github.com/limaatec"
-                       target="_blank" rel="noopener noreferrer"
-                       class="contact-icon" aria-label="GitHub">
-                        <i class="fa-brands fa-github"></i>
+                <!-- Ações: primária leva aos projetos, secundária baixa o CV -->
+                <div class="hero-cta">
+                    <a href="#projetos" class="btn-primary">Ver projetos</a>
+                    <a href="img/cv-lucas-lima.pdf" download class="btn-secondary">
+                        <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Baixar CV (PDF)
                     </a>
                 </div>
-            </address>
-            <div class="cv-cta">
-                <a href="img/CV LUCAS LIMA.pdf" download class="curriculo-cta__btn">
-                    <i class="fa-solid fa-file-arrow-down"></i> Baixar CV
-                </a>
+
+                <!-- Links só com ícone: o aria-label diz para onde levam -->
+                <div class="hero-social">
+                    <a href="https://github.com/limaatec" target="_blank" rel="noopener noreferrer"
+                       class="contact-icon" aria-label="GitHub de Lucas Lima">
+                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/limaatec" target="_blank" rel="noopener noreferrer"
+                       class="contact-icon" aria-label="LinkedIn de Lucas Lima">
+                        <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                    </a>
+                </div>
             </div>
         </section>
 
+        <div class="container">
+
+            <!-- ====================================================
+                 PROJETOS — logo depois do hero: é a maior prova do
+                 que eu sei fazer. Cada projeto é um <article>.
+            ==================================================== -->
+            <section id="projetos" class="section-card hidden" aria-labelledby="projetos-titulo">
+                <h2 id="projetos-titulo" class="glow-text">Projetos</h2>
+                <div class="projects-grid">
+
+                    <!-- Card: Site Clínica Médica MP -->
+                    <article class="project-card" data-animate>
+                        <img src="https://api.microlink.io/?url=https%3A%2F%2Fclinicamedicamp.com.br&amp;screenshot=true&amp;meta=false&amp;embed=screenshot.url"
+                             alt="Página inicial do site da Clínica Médica MP" class="project-img" loading="lazy">
+                        <div class="project-body">
+                            <h3>Site Clínica Médica MP</h3>
+                            <p class="project-desc">Site institucional para clínica médica, com especialidades, equipe e agendamento de consultas.</p>
+                            <p class="project-role"><strong>Papel:</strong> Desenvolvimento front-end e publicação</p>
+                            <div class="project-done">
+                                <p class="project-label">O que eu fiz</p>
+                                <ul>
+                                    <li>Layout responsivo do zero, pensado para celular</li>
+                                    <li>Fluxo de agendamento de consultas</li>
+                                </ul>
+                            </div>
+                            <ul class="project-tags" aria-label="Tecnologias usadas">
+                                <li>HTML5</li>
+                                <li>CSS3</li>
+                                <li>JavaScript</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="https://clinicamedicamp.com.br" target="_blank" rel="noopener noreferrer" class="project-link">
+                                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Ver projeto<span class="sr-only">: Site Clínica Médica MP (abre em nova aba)</span>
+                                </a>
+                                <!-- CONFIRMAR: nome do repositório deste projeto no GitHub. Não há repositório
+                                     público dele em github.com/limaatec hoje. Se o código puder ser público,
+                                     troque NOME-DO-REPO e descomente o botão abaixo; se for privado ou do
+                                     cliente, apague este bloco.
+                                <a href="https://github.com/limaatec/NOME-DO-REPO" target="_blank" rel="noopener noreferrer" class="project-link project-link--outline">
+                                    <i class="fa-solid fa-code" aria-hidden="true"></i> Ver código<span class="sr-only">: Site Clínica Médica MP (abre em nova aba)</span>
+                                </a>
+                                -->
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card: Mega Cartuchos Papelaria -->
+                    <article class="project-card" data-animate>
+                        <img src="https://api.microlink.io/?url=https%3A%2F%2Fmegacartuchospapelaria.com.br&amp;screenshot=true&amp;meta=false&amp;embed=screenshot.url"
+                             alt="Página inicial do site da Mega Cartuchos Papelaria" class="project-img" loading="lazy">
+                        <div class="project-body">
+                            <h3>Mega Cartuchos Papelaria</h3>
+                            <p class="project-desc">Site institucional estático para papelaria, apresentando produtos e serviços.</p>
+                            <p class="project-role"><strong>Papel:</strong> Desenvolvimento front-end e publicação</p>
+                            <div class="project-done">
+                                <p class="project-label">O que eu fiz</p>
+                                <ul>
+                                    <li>SEO técnico e indexação no Google</li>
+                                    <li>Páginas leves e responsivas</li>
+                                </ul>
+                            </div>
+                            <ul class="project-tags" aria-label="Tecnologias usadas">
+                                <li>HTML5</li>
+                                <li>CSS3</li>
+                                <li>JavaScript</li>
+                                <li>SEO</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="https://megacartuchospapelaria.com.br" target="_blank" rel="noopener noreferrer" class="project-link">
+                                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Ver projeto<span class="sr-only">: Mega Cartuchos Papelaria (abre em nova aba)</span>
+                                </a>
+                                <!-- CONFIRMAR: nome do repositório deste projeto no GitHub. Não há repositório
+                                     público dele em github.com/limaatec hoje. Se o código puder ser público,
+                                     troque NOME-DO-REPO e descomente o botão abaixo; se for privado ou do
+                                     cliente, apague este bloco.
+                                <a href="https://github.com/limaatec/NOME-DO-REPO" target="_blank" rel="noopener noreferrer" class="project-link project-link--outline">
+                                    <i class="fa-solid fa-code" aria-hidden="true"></i> Ver código<span class="sr-only">: Mega Cartuchos Papelaria (abre em nova aba)</span>
+                                </a>
+                                -->
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- ================================================
+                         MODELO DE CARD — copie o bloco abaixo (sem os
+                         marcadores de comentário) quando tiver um projeto novo.
+
+                         - <img src>: screenshot em .webp na pasta img/projetos/,
+                           com 1280x800 px e menos de 120 KB.
+                         - alt: descreva o que aparece na imagem.
+                         - width/height: tamanho real da imagem (evita "pulo" na tela).
+                         - <h3>: nome do projeto.
+                         - .project-desc: 1 frase dizendo o que é o projeto.
+                         - .project-role: o seu papel no projeto.
+                         - "O que eu fiz": 2 itens curtos, com o que VOCÊ fez.
+                         - .project-tags: tecnologias usadas (1 <li> por tecnologia).
+                         - "Ver projeto": link do site no ar. O texto dentro do
+                           .sr-only só é lido por leitores de tela.
+                         - "Ver código": link do repositório. Apague se for privado.
+                         - O texto "Ampliar imagem: ..." do botão da imagem e o
+                           .sr-only dos links precisam do nome do projeto.
+
+                    <article class="project-card" data-animate>
+                        <img src="img/projetos/NOME-DO-ARQUIVO.webp"
+                             alt="Página inicial do site NOME DO PROJETO" class="project-img"
+                             width="1280" height="800" loading="lazy" decoding="async">
+                        <div class="project-body">
+                            <h3>NOME DO PROJETO</h3>
+                            <p class="project-desc">Uma frase dizendo o que é o projeto.</p>
+                            <p class="project-role"><strong>Papel:</strong> Desenvolvimento front-end e publicação</p>
+                            <div class="project-done">
+                                <p class="project-label">O que eu fiz</p>
+                                <ul>
+                                    <li>Primeira coisa que eu fiz</li>
+                                    <li>Segunda coisa que eu fiz</li>
+                                </ul>
+                            </div>
+                            <ul class="project-tags" aria-label="Tecnologias usadas">
+                                <li>HTML5</li>
+                                <li>CSS3</li>
+                                <li>JavaScript</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="https://ENDERECO-DO-SITE" target="_blank" rel="noopener noreferrer" class="project-link">
+                                    Ver projeto<span class="sr-only">: NOME DO PROJETO (abre em nova aba)</span>
+                                </a>
+                                <a href="https://github.com/limaatec/NOME-DO-REPO" target="_blank" rel="noopener noreferrer" class="project-link project-link--outline">
+                                    Ver código<span class="sr-only">: NOME DO PROJETO (abre em nova aba)</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                    ================================================ -->
+
+                </div>
+            </section>
+
+            <!-- HABILIDADES -->
+            <section id="habilidades" class="section-card hidden" aria-labelledby="habilidades-titulo">
+                <h2 id="habilidades-titulo" class="glow-text">Habilidades</h2>
+                <p class="skills-intro">O que já coloquei em prática em cada área.</p>
+                <div class="skills-list">
+
+                    <details class="skill-item" data-animate>
+                        <summary>Suporte e Infraestrutura de TI</summary>
+                        <p>Diagnóstico e reparo de hardware (troca de componentes, upgrade de SSD e memória RAM, higienização preventiva), instalação e otimização de sistemas Windows e Linux, rotinas de backup e recuperação de arquivos e remoção ativa de malwares. Também faço consultoria e treinamento para usuários finais sobre boas práticas de segurança digital.</p>
+                    </details>
+
+                    <details class="skill-item" data-animate>
+                        <summary>Desenvolvimento de Software</summary>
+                        <p>HTML5, CSS3 e JavaScript (ES6+) aplicados na criação de landing pages e sites institucionais responsivos, do zero e sem frameworks. Uso Git para controle de versão e tenho noções básicas de SQL para manipulação de dados.</p>
+                    </details>
+
+                    <details class="skill-item" data-animate>
+                        <summary>Idiomas</summary>
+                        <p>Inglês para tecnologia e comunicação básica, em andamento pela Fluency Academy.</p>
+                    </details>
+
+                </div>
+            </section>
+
+            <!-- ====================================================
+                 SOBRE MIM — texto curto + o diferencial de suporte de TI
+            ==================================================== -->
+            <section id="sobre" class="section-card hidden" aria-labelledby="sobre-titulo">
+                <h2 id="sobre-titulo" class="glow-text">Sobre mim</h2>
+                <div class="sobre-content">
+                    <div class="sobre-photo-wrap">
+                        <img src="img/perfil.webp" alt="Foto de Lucas Lima, estudante de TI e desenvolvedor front-end"
+                             class="sobre-photo" width="380" height="380" loading="lazy" decoding="async">
+                    </div>
+                    <div class="sobre-text">
+                        <p>Sou técnico em Informática pelo IFMT e curso Análise e Desenvolvimento de Sistemas na Uninter. Desenvolvo sites responsivos do zero com HTML, CSS e JavaScript, publicados na web para clientes reais. Busco meu primeiro estágio em TI para aprender na prática com um time e evoluir em front-end, back-end, dados ou engenharia de software.</p>
+
+                        <!-- Destaque: o diferencial que vai além do desenvolvimento -->
+                        <aside class="sobre-destaque" aria-label="Diferencial">
+                            <p>Também atuo como técnico de TI freelancer: suporte de hardware e software, Windows e Linux, backup e segurança. Gosto de resolver aquele problema esquisito que ninguém sabe explicar.</p>
+                        </aside>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====================================================
+                 CONTATO — canais na ordem de preferência
+            ==================================================== -->
+            <section id="contato" class="section-card hidden" aria-labelledby="contato-titulo">
+                <h2 id="contato-titulo" class="glow-text">Vamos conversar?</h2>
+                <p class="contact-intro">Estou aberto a oportunidades de estágio. Me chame por um destes canais.</p>
+                <address>
+                    <div class="contact-icons">
+                        <!-- WhatsApp com mensagem pronta (texto codificado para URL) -->
+                        <a href="https://wa.me/5565999408781?text=Ol%C3%A1%20Lucas%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20uma%20oportunidade%20de%20est%C3%A1gio."
+                           target="_blank" rel="noopener noreferrer"
+                           class="contact-icon" aria-label="WhatsApp de Lucas Lima">
+                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                        </a>
+                        <a href="mailto:lucasviniguimalima@gmail.com"
+                           class="contact-icon" aria-label="Enviar e-mail para Lucas Lima">
+                            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/limaatec"
+                           target="_blank" rel="noopener noreferrer"
+                           class="contact-icon" aria-label="LinkedIn de Lucas Lima">
+                            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://github.com/limaatec"
+                           target="_blank" rel="noopener noreferrer"
+                           class="contact-icon" aria-label="GitHub de Lucas Lima">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </address>
+                <div class="cv-cta">
+                    <a href="img/cv-lucas-lima.pdf" download class="curriculo-cta__btn">
+                        <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Baixar CV (PDF)
+                    </a>
+                </div>
+            </section>
+
+        </div>
     </main>
 
-    <!-- FOOTER — link do currículo guardado aqui discretamente -->
+    <!-- RODAPÉ — texto fixo (o ano é trocado à mão) -->
     <footer>
-        <p>&copy; 2026 Lucas Lima, Desenvolvedor Web Front-End em formação • Todos os direitos reservados.
-        </p>
+        <p>&copy; 2026 Lucas Lima. Estudante de TI | Front-End.</p>
     </footer>
 
     <!-- MODAL — lightbox para expandir imagens dos projetos -->

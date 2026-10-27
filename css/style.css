@@ -92,6 +92,7 @@ body {
     list-style: none;
     gap: 2.5rem;
     justify-content: center;
+    align-items: center; /* alinha o botão "Baixar CV" com os links de texto */
 }
 
 .nav-links a {
@@ -141,15 +142,13 @@ body {
 .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 /* =========================================
-   CTA DO MENU MOBILE
-   Botão de WhatsApp — só aparece no mobile
+   CTA DO MENU — botão "Baixar CV"
+   Fica em destaque no desktop e no mobile
    ========================================= */
-.nav-cta-item { display: none; }
-
 .nav-cta {
     display: block;
     text-align: center;
-    padding: 11px;
+    padding: 8px 18px;
     background: var(--accent-blue);
     color: var(--bg-color) !important;
     border-radius: 6px;
@@ -180,13 +179,17 @@ body {
     position: relative;
 }
 
+/* Os atrasos (delays) das animações do hero são curtos de propósito:
+   o navegador só conta o texto como "carregado" (LCP) quando ele aparece,
+   então atraso longo deixaria a página com nota pior no Lighthouse. */
+
 /* "Olá, eu sou" — texto pequeno acima do nome */
 .hero-greeting {
     font-size: 1rem;
     color: var(--accent-blue);
     letter-spacing: 2px;
     text-transform: uppercase;
-    animation: fadeUp 0.6s ease 0.1s both;
+    animation: fadeUp 0.5s ease 0s both;
 }
 
 /* Nome principal */
@@ -196,21 +199,61 @@ body {
     font-size: clamp(2.2rem, 6vw, 4rem);
     letter-spacing: 4px;
     margin: 0.4rem 0 1rem;
-    animation: fadeUp 0.6s ease 0.3s both;
+    animation: fadeUp 0.5s ease 0.05s both;
 }
 
-/* Linha do typewriter */
+/* Linha de cargo (texto fixo) */
 .hero-role {
     font-size: clamp(1rem, 2.5vw, 1.3rem);
     color: var(--text-dim);
-    min-height: 2rem; /* evita layout shift durante a troca de texto */
-    animation: fadeUp 0.6s ease 0.5s both;
+    animation: fadeUp 0.5s ease 0.1s both;
 }
 
-/* Cursor piscante ao lado do typewriter */
+/* Cursor piscante no fim da linha de cargo (só enfeite) */
 .cursor {
     color: var(--accent-blue);
+    margin-left: 2px;
     animation: blink 0.8s step-end infinite;
+}
+
+/* Subtítulo — 1 frase sobre o que eu faço */
+.hero-subtitle {
+    max-width: 640px;
+    margin: 1rem auto 0;
+    color: var(--text-dim);
+    animation: fadeUp 0.5s ease 0.15s both;
+}
+
+/* Chips de interesse — mesmo visual das tags dos projetos */
+.hero-chips {
+    justify-content: center;
+    max-width: 640px;
+    margin: 1.5rem auto 0;
+    animation: fadeUp 0.5s ease 0.2s both;
+}
+
+/* Selo "Disponível para estágio" — pílula com ponto ciano aceso */
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding: 6px 16px;
+    border: 1px solid var(--border-accent);
+    border-radius: 999px;
+    background: rgba(0, 212, 255, 0.05);
+    color: var(--text-main);
+    font-size: 0.85rem;
+    font-weight: 500;
+    animation: fadeUp 0.5s ease 0.25s both;
+}
+
+.hero-badge__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    box-shadow: 0 0 8px var(--accent-blue); /* brilho neon */
 }
 
 /* Botões de ação do hero */
@@ -219,8 +262,45 @@ body {
     gap: 1rem;
     justify-content: center;
     flex-wrap: wrap;
-    margin-top: 2.5rem;
-    animation: fadeUp 0.6s ease 0.7s both;
+    margin-top: 2rem;
+    animation: fadeUp 0.5s ease 0.3s both;
+}
+
+/* Botão primário — fundo ciano cheio (mesma receita do botão do menu) */
+.btn-primary {
+    padding: 12px 28px;
+    background: var(--accent-blue);
+    color: var(--bg-color);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border: 2px solid var(--accent-blue);
+    border-radius: 6px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 0 18px rgba(0, 212, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+/* Ícones do GitHub e LinkedIn abaixo dos botões */
+.hero-social {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1.75rem;
+    animation: fadeUp 0.5s ease 0.35s both;
+}
+
+.hero-social .contact-icon {
+    font-size: 1.6rem;
 }
 
 /* Botão secundário — contorno azul transparente */
@@ -247,35 +327,6 @@ body {
     transform: translateY(-2px);
 }
 
-/* Nudge leve abaixo dos botões, pra quem não percebe que dá pra rolar.
-   Contorno cinza neon (mesma receita do azul, só que em cinza). */
-.hero-more {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: 1.75rem;
-    padding: 10px 22px;
-    border: 1px solid rgba(200, 200, 200, 0.4);
-    border-radius: 999px;
-    color: var(--text-dim);
-    font-size: 0.85rem;
-    text-decoration: none;
-    box-shadow: 0 0 12px rgba(200, 200, 200, 0.15);
-    transition: color 0.3s, border-color 0.3s, box-shadow 0.3s;
-    animation: fadeUp 0.6s ease 0.85s both;
-}
-
-.hero-more i {
-    font-size: 0.75rem;
-    animation: bounceY 2s ease-in-out infinite;
-}
-
-.hero-more:hover {
-    color: var(--text-main);
-    border-color: rgba(220, 220, 220, 0.7);
-    box-shadow: 0 0 20px rgba(200, 200, 200, 0.35);
-}
-
 /* =========================================
    KEYFRAMES — animações reutilizadas
    ========================================= */
@@ -289,12 +340,6 @@ body {
 /* Cursor piscante */
 @keyframes blink {
     50% { opacity: 0; }
-}
-
-/* Seta que sobe e desce, usada no chevron do nudge "Ver website completo" */
-@keyframes bounceY {
-    0%, 100% { transform: translateY(0); }
-    50%       { transform: translateY(4px); }
 }
 
 /* =========================================
@@ -404,6 +449,20 @@ section {
 .sobre-text p {
     color: var(--text-dim);
     line-height: 1.85;
+}
+
+/* Destaque do diferencial (suporte de TI) — mesmo visual dos blocos
+   de habilidades, com uma borda ciano à esquerda para chamar atenção */
+.sobre-destaque {
+    border: 1px solid var(--border-accent);
+    border-left: 3px solid var(--accent-blue);
+    border-radius: 10px;
+    background: rgba(0, 212, 255, 0.03);
+    padding: 0.9rem 1.25rem;
+}
+
+.sobre-destaque p {
+    color: var(--text-main);
 }
 
 /* =========================================
@@ -518,21 +577,57 @@ section {
     color: var(--text-main);
 }
 
-.project-body p {
+.project-body p,
+.project-done li {
     color: var(--text-dim);
     font-size: 0.9rem;
     line-height: 1.7;
-    flex: 1;
 }
 
-/* Tags de tecnologia */
-.project-tags {
+/* "Papel:" em branco para destacar do resto do texto */
+.project-role strong {
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+/* Rótulo "O que eu fiz" — pequeno, em ciano e caixa alta */
+.project-body .project-label {
+    font-size: 0.72rem;
+    color: var(--accent-blue);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.25rem;
+}
+
+/* Lista "O que eu fiz" com marcador ciano no lugar da bolinha padrão */
+.project-done ul {
+    list-style: none;
+}
+
+.project-done li {
+    position: relative;
+    padding-left: 1rem;
+}
+
+.project-done li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent-blue);
+}
+
+/* Tags de tecnologia (projetos) e chips (hero e habilidades).
+   As duas classes usam o mesmo visual de "pílula" com borda ciano. */
+.project-tags,
+.tag-list {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
+    list-style: none;
 }
 
-.project-tags span {
+.project-tags li,
+.tag-list li {
     font-size: 0.72rem;
     padding: 3px 10px;
     border: 1px solid rgba(0, 212, 255, 0.4);
@@ -541,23 +636,19 @@ section {
     white-space: nowrap;
 }
 
-/* Mensagem abaixo dos projetos */
-.em-breve {
-    text-align: center;
-    margin-top: 1.5rem;
-    font-size: 0.85rem;
-    font-family: 'Courier New', Courier, monospace;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--accent-blue);
-    opacity: 0.7;
+/* Algumas tags de habilidades são longas: deixa quebrar linha
+   para não criar rolagem horizontal em telas de 360px */
+.tag-list li {
+    white-space: normal;
 }
 
-/* Links de ação do card (Ver projeto / GitHub) */
+/* Links de ação do card (Ver projeto / Ver código) */
 .project-links {
     display: flex;
     justify-content: center;
-    margin-top: auto;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: auto; /* empurra os botões para o rodapé do card */
     padding-top: 0.25rem;
 }
 
@@ -743,6 +834,34 @@ footer {
 }
 
 /* =========================================
+   UTILITÁRIO — texto só para leitor de tela
+   Some da tela, mas continua sendo lido
+   (ex.: "Ver projeto: Nome do projeto")
+   ========================================= */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* =========================================
+   RESPONSIVIDADE — tablet (769px a 1024px)
+   Menos espaço entre os links para caber
+   o menu inteiro + o botão "Baixar CV"
+   ========================================= */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .nav-links {
+        gap: 1.25rem;
+    }
+}
+
+/* =========================================
    RESPONSIVIDADE — mobile (até 768px)
    ========================================= */
 @media (max-width: 768px) {
@@ -761,7 +880,8 @@ footer {
     .btn-primary,
     .btn-secondary {
         width: 100%;
-        max-width: 240px;
+        max-width: 260px;
+        justify-content: center;
         text-align: center;
     }
 
@@ -832,10 +952,14 @@ footer {
         white-space: normal;
     }
 
-    /* Botão WhatsApp visível no menu mobile */
+    /* Botão "Baixar CV" ocupa a largura toda no menu mobile */
     .nav-cta-item {
-        display: block;
         margin-top: 0.75rem;
+    }
+
+    .nav-links .nav-cta {
+        padding: 11px;
+        border-bottom: none;
     }
 
     .section-card {

@@ -35,56 +35,8 @@ if (hamburger && navList) {
     });
 }
 
-// ============================================================
-// TYPEWRITER (efeito de digitação no Hero)
-// ============================================================
-
-// Array com os textos que vão se alternar na animação
-const roles = ['Desenvolvedor Web em ascensão', 'Entusiasta de Front-end', 'Apaixonado por Tecnologia'];
-
-let roleIndex = 0;    // índice do texto atual na array (começa no primeiro)
-// O primeiro texto já vem pronto no HTML (evita atrasar a LCP esperando o JS
-// "digitar" o que poderia já estar na tela desde o primeiro paint).
-let charIndex = roles[0].length;
-let deleting  = true; // começa apagando o texto pré-renderizado
-
-// Seleciona o elemento HTML onde o texto será exibido
-const typeEl = document.querySelector('.typewriter');
-
-function type() {
-    const current = roles[roleIndex]; // pega o texto atual baseado no índice
-
-    if (!deleting) {
-        // DIGITANDO: aumenta charIndex e exibe mais uma letra com slice()
-        // slice(0, n) retorna os primeiros n caracteres da string
-        typeEl.textContent = current.slice(0, ++charIndex);
-
-        // Quando terminar de digitar o texto inteiro...
-        if (charIndex === current.length) {
-            deleting = true;           // muda para modo apagar
-            setTimeout(type, 2200);    // espera 2,2s antes de começar a apagar
-            return;                    // sai da função para respeitar o delay
-        }
-    } else {
-        // APAGANDO: diminui charIndex e exibe menos uma letra
-        typeEl.textContent = current.slice(0, --charIndex);
-
-        // Quando apagar tudo...
-        if (charIndex === 0) {
-            deleting  = false; // volta para modo digitar
-            // Avança para o próximo texto; o % garante que volta ao início após o último
-            roleIndex = (roleIndex + 1) % roles.length;
-        }
-    }
-
-    // Chama a função novamente após um intervalo:
-    // apagando = 45ms (mais rápido), digitando = 85ms (mais devagar, parece natural)
-    setTimeout(type, deleting ? 45 : 85);
-}
-
-// Primeira troca de texto — mesma pausa usada entre uma palavra e outra,
-// como se o texto pré-renderizado já tivesse acabado de ser "digitado".
-if (typeEl) setTimeout(type, 2200);
+// Obs.: o hero não tem mais efeito de digitação. A linha de cargo é
+// texto fixo no HTML e o cursor "|" pisca só com CSS (@keyframes blink).
 
 // ============================================================
 // SCROLL REVEAL — animação de entrada das seções
