@@ -1,0 +1,44 @@
+# =====================================================================
+# _headers — cabeçalhos HTTP do Cloudflare Pages
+# Cada bloco: primeiro a URL (pode ter * no fim), depois os cabeçalhos
+# com 2 espaços de recuo. Se uma URL casa com mais de um bloco, os
+# cabeçalhos se somam; "! Nome" remove um cabeçalho vindo de outro bloco.
+# Documentação: https://developers.cloudflare.com/pages/configuration/headers/
+# =====================================================================
+
+# Segurança básica para todas as páginas e arquivos
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# HTML: cache curto (o navegador sempre confere se há versão nova).
+# Assim uma mudança no texto aparece logo depois do deploy.
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Manifest e Service Worker também precisam estar sempre atualizados
+/manifest.json
+  Cache-Control: public, max-age=0, must-revalidate
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+# CSS e JS: cache longo (1 ano). Funciona porque o index.html chama
+# "style.css?v=2" e "script.js?v=2": ao alterar o arquivo, troque o
+# número da versão no index.html (e no sw.js).
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Imagens: cache longo (1 ano). Para trocar uma imagem, salve com
+# OUTRO nome (ex.: clinica-mp-2.webp) e atualize o index.html.
+/img/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Exceção: o CV muda com mais frequência e mantém o mesmo nome,
+# então tira o cache longo de /img/* e usa 1 hora.
+/img/cv-lucas-lima.pdf
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, must-revalidate
