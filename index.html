@@ -312,28 +312,117 @@
                 </div>
             </section>
 
-            <!-- HABILIDADES -->
+            <!-- ====================================================
+                 HABILIDADES — tags agrupadas, sem barras de porcentagem.
+                 Cada grupo separa o que já usei ("Na prática") do que
+                 ainda estou aprendendo ("Em estudo"), para ser honesto.
+            ==================================================== -->
             <section id="habilidades" class="section-card hidden" aria-labelledby="habilidades-titulo">
                 <h2 id="habilidades-titulo" class="glow-text">Habilidades</h2>
-                <p class="skills-intro">O que já coloquei em prática em cada área.</p>
-                <div class="skills-list">
+                <p class="skills-intro"><strong>Na prática:</strong> já usei em projeto real. <strong>Em estudo:</strong> estou aprendendo agora.</p>
+                <!-- Ordem dos grupos: os 3 maiores primeiro, para ficarem na mesma
+                     linha da grade no desktop; Ferramentas e Idiomas (menores) depois. -->
+                <div class="skills-grid">
 
-                    <details class="skill-item" data-animate>
-                        <summary>Suporte e Infraestrutura de TI</summary>
-                        <p>Diagnóstico e reparo de hardware (troca de componentes, upgrade de SSD e memória RAM, higienização preventiva), instalação e otimização de sistemas Windows e Linux, rotinas de backup e recuperação de arquivos e remoção ativa de malwares. Também faço consultoria e treinamento para usuários finais sobre boas práticas de segurança digital.</p>
-                    </details>
+                    <!-- Grupo: Front-end -->
+                    <div class="skill-item" data-animate>
+                        <h3>Front-end</h3>
+                        <p class="skill-status">Na prática</p>
+                        <ul class="tag-list">
+                            <li>HTML5</li>
+                            <li>CSS3</li>
+                            <li>JavaScript (ES6+)</li>
+                            <li>Design responsivo (mobile-first)</li>
+                            <li>SEO técnico</li>
+                            <li>Acessibilidade básica</li>
+                        </ul>
+                    </div>
 
-                    <details class="skill-item" data-animate>
-                        <summary>Desenvolvimento de Software</summary>
-                        <p>HTML5, CSS3 e JavaScript (ES6+) aplicados na criação de landing pages e sites institucionais responsivos, do zero e sem frameworks. Uso Git para controle de versão e tenho noções básicas de SQL para manipulação de dados.</p>
-                    </details>
+                    <!-- Grupo: Dados e back-end -->
+                    <div class="skill-item" data-animate>
+                        <h3>Dados e back-end</h3>
+                        <p class="skill-status">Na prática</p>
+                        <ul class="tag-list">
+                            <li>Lógica de programação</li>
+                            <li>SQL (noções)</li>
+                        </ul>
+                        <!-- CONFIRMAR: nível real de Java/POO e SQL antes de publicar. -->
+                        <p class="skill-status">Formação</p>
+                        <ul class="tag-list">
+                            <li>Java e Programação Orientada a Objetos (curso técnico no IFMT)</li>
+                        </ul>
+                        <!-- CONFIRMAR: citar tecnologias específicas em estudo (ex.: Python, Supabase). -->
+                        <p class="skill-status skill-status--estudo">Em estudo</p>
+                        <ul class="tag-list tag-list--estudo">
+                            <li>Conceitos de dados</li>
+                            <li>Back-end</li>
+                            <li>IA</li>
+                        </ul>
+                    </div>
 
-                    <details class="skill-item" data-animate>
-                        <summary>Idiomas</summary>
-                        <p>Inglês para tecnologia e comunicação básica, em andamento pela Fluency Academy.</p>
-                    </details>
+                    <!-- Grupo: Suporte e infraestrutura de TI -->
+                    <div class="skill-item" data-animate>
+                        <h3>Suporte e infraestrutura de TI</h3>
+                        <p class="skill-status">Na prática</p>
+                        <ul class="tag-list">
+                            <li>Windows e Linux</li>
+                            <li>Hardware (montagem, upgrade, diagnóstico)</li>
+                            <li>Backup e recuperação de arquivos</li>
+                            <li>Remoção de malware</li>
+                            <li>Segurança da informação (boas práticas)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Grupo: Ferramentas -->
+                    <div class="skill-item" data-animate>
+                        <h3>Ferramentas</h3>
+                        <p class="skill-status">Na prática</p>
+                        <ul class="tag-list">
+                            <li>Git</li>
+                            <li>GitHub</li>
+                            <li>VS Code</li>
+                            <li>Cloudflare Pages</li>
+                            <li>Excel (automação de rotinas)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Grupo: Idiomas (texto simples, sem tags) -->
+                    <div class="skill-item" data-animate>
+                        <h3>Idiomas</h3>
+                        <p>Inglês técnico e comunicação básica (Fluency Academy, em andamento)</p>
+                    </div>
 
                 </div>
+            </section>
+
+            <!-- ====================================================
+                 FORMAÇÃO — faixa compacta com 4 itens
+                 (não é um currículo completo; o CV em PDF tem os detalhes)
+            ==================================================== -->
+            <section id="formacao" class="section-card hidden" aria-labelledby="formacao-titulo">
+                <h2 id="formacao-titulo" class="glow-text">Formação</h2>
+                <!-- CONFIRMAR: ano de conclusão do técnico no IFMT e período previsto do ADS, se quiser exibir. -->
+                <ul class="formacao-list">
+                    <li class="skill-item formacao-item" data-animate>
+                        <p class="formacao-curso">Técnico em Informática</p>
+                        <p class="formacao-inst">IFMT</p>
+                        <span class="formacao-status">Concluído</span>
+                    </li>
+                    <li class="skill-item formacao-item" data-animate>
+                        <p class="formacao-curso">Análise e Desenvolvimento de Sistemas</p>
+                        <p class="formacao-inst">Uninter</p>
+                        <span class="formacao-status">Cursando</span>
+                    </li>
+                    <li class="skill-item formacao-item" data-animate>
+                        <p class="formacao-curso">Montagem e Manutenção de Computadores</p>
+                        <span class="formacao-status">Certificado</span>
+                    </li>
+                    <li class="skill-item formacao-item" data-animate>
+                        <p class="formacao-curso">Inglês</p>
+                        <p class="formacao-inst">Fluency Academy</p>
+                        <span class="formacao-status">Em andamento</span>
+                    </li>
+                </ul>
             </section>
 
             <!-- ====================================================
