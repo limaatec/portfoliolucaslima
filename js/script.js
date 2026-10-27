@@ -10,33 +10,36 @@ const navList   = document.querySelector('.nav-links');
 // (evita erro caso o HTML esteja em cache sem o botão hamburger)
 if (hamburger && navList) {
 
-    // Escuta o clique no botão hamburger
-    hamburger.addEventListener('click', () => {
-        // classList.toggle adiciona a classe se não tiver, remove se já tiver
-        // e retorna true/false indicando se ficou aberto ou fechado
-        const isOpen = hamburger.classList.toggle('open');
-
-        // Sincroniza a classe 'open' na lista de links com o estado do botão
+    // Abre (true) ou fecha (false) o menu, mantendo tudo sincronizado:
+    // a classe 'open' no botão e na lista + os atributos de acessibilidade
+    function setMenu(isOpen) {
+        hamburger.classList.toggle('open', isOpen);
         navList.classList.toggle('open', isOpen);
 
-        // Atualiza o atributo de acessibilidade (leitores de tela)
+        // aria-expanded avisa o leitor de tela se o menu está aberto
         hamburger.setAttribute('aria-expanded', isOpen);
+        // o texto do botão acompanha a ação que ele vai fazer
+        hamburger.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+    }
+
+    // Clique no hamburger: inverte o estado atual
+    hamburger.addEventListener('click', () => {
+        setMenu(!navList.classList.contains('open'));
     });
 
-    // Seleciona todos os links dentro do menu e percorre cada um
+    // Ao clicar em qualquer link do menu, fecha o menu automaticamente
     navList.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMenu(false));
+    });
 
-        // Ao clicar em qualquer link, fecha o menu automaticamente
-        link.addEventListener('click', () => {
-            hamburger.classList.remove('open');
-            navList.classList.remove('open');
-            hamburger.setAttribute('aria-expanded', false);
-        });
+    // ESC fecha o menu e devolve o foco para o botão hamburger
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navList.classList.contains('open')) {
+            setMenu(false);
+            hamburger.focus();
+        }
     });
 }
-
-// Obs.: o hero não tem mais efeito de digitação. A linha de cargo é
-// texto fixo no HTML e o cursor "|" pisca só com CSS (@keyframes blink).
 
 // ============================================================
 // SCROLL REVEAL — animação de entrada das seções
@@ -133,28 +136,51 @@ const modal      = document.getElementById('modal');
 const modalImg   = document.getElementById('modalImg');
 const modalClose = document.getElementById('modalClose');
 
-document.querySelectorAll('.project-img').forEach((img) => {
-    img.addEventListener('click', () => {
-        modalImg.src = img.src;
-        modalImg.alt = img.alt;
-        modal.classList.add('open');
-        document.body.style.overflow = 'hidden';
-    });
-});
+// Guarda o botão que abriu o modal, para devolver o foco a ele ao fechar
+// (quem usa teclado continua de onde parou)
+let modalTrigger = null;
+
+function openModal(button) {
+    const img = button.querySelector('img');
+    modalImg.src = img.src;
+    modalImg.alt = img.alt;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden'; // trava a rolagem da página atrás
+    modalTrigger = button;
+    modalClose.focus(); // o foco vai para o "×"
+}
 
 function closeModal() {
+    if (!modal.classList.contains('open')) return; // já está fechado
     modal.classList.remove('open');
     document.body.style.overflow = '';
+    if (modalTrigger) modalTrigger.focus();
 }
+
+// Cada imagem de projeto fica dentro de um <button class="project-img-btn">
+document.querySelectorAll('.project-img-btn').forEach((button) => {
+    button.addEventListener('click', () => openModal(button));
+});
 
 modalClose.addEventListener('click', closeModal);
 
+// Clique no fundo escuro (fora da imagem) também fecha
 modal.addEventListener('click', (e) => {
     if (e.target === modal) closeModal();
 });
 
 document.addEventListener('keydown', (e) => {
+    if (!modal.classList.contains('open')) return;
+
     if (e.key === 'Escape') closeModal();
+
+    // Foco preso: o único item clicável do modal é o botão "×",
+    // então Tab e Shift+Tab sempre voltam para ele em vez de
+    // irem para os links escondidos atrás do modal
+    if (e.key === 'Tab') {
+        e.preventDefault();
+        modalClose.focus();
+    }
 });
 
 // ============================================================

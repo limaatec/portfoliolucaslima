@@ -1,6 +1,6 @@
 # Lucas Lima | Portfólio
 
-Portfólio pessoal desenvolvido com HTML5, CSS3 e JavaScript. Design dark com tema neon azul e suporte a PWA.
+Portfólio pessoal para vagas de **estágio em TI**, desenvolvido com HTML5, CSS3 e JavaScript puros (sem frameworks). Design dark com tema neon azul e suporte a PWA.
 
 **URL de produção:** <https://portfolio.limaatec.com.br>
 
@@ -12,35 +12,38 @@ Portfólio pessoal desenvolvido com HTML5, CSS3 e JavaScript. Design dark com te
 portfoliolucas/
 ├── index.html                  # Estrutura e conteúdo da página
 ├── css/
-│   └── style.css                # Estilos e responsividade
+│   └── style.css               # Estilos, responsividade e acessibilidade
 ├── js/
-│   └── script.js                 # Interações e animações
+│   └── script.js               # Menu mobile, animações de entrada, lightbox
 ├── img/
-│   ├── logo.png                  # Favicon / logo da navbar
-│   ├── logo-lucas-lima.png       # Logo em alta resolução
-│   ├── icon-512.png               # Ícone do app instalável (512×512)
-│   ├── og-image.png               # Imagem Open Graph (1200×630)
-│   ├── perfil.webp                # Foto usada na seção "Sobre mim"
-│   ├── lanchonetepampas.webp      # Screenshot do projeto Lanchonete Pampas
-│   └── CV LUCAS LIMA.pdf          # Currículo para download (link em Contato)
-├── manifest.json                # Configuração do PWA
-├── sw.js                         # Service Worker (cache offline)
-├── robots.txt                    # Diretivas para crawlers
-├── sitemap.xml                   # Sitemap para SEO
-└── README.md                     # Este arquivo
+│   ├── logo.png                # Favicon / logo da navbar
+│   ├── logo-lucas-lima.png     # Logo em alta resolução
+│   ├── icon-512.png            # Ícone do app instalável (512×512)
+│   ├── og-image.jpg            # Imagem de prévia em redes sociais (1200×630)
+│   ├── perfil.webp             # Foto usada na seção "Sobre mim"
+│   ├── cv-lucas-lima.pdf       # Currículo para download
+│   └── projetos/               # Screenshots dos projetos (1280×800, .webp)
+├── manifest.json               # Configuração do PWA
+├── sw.js                       # Service Worker (cache offline)
+├── _headers                    # Cabeçalhos de cache do Cloudflare Pages
+├── _redirects                  # Redirecionamentos (link antigo do CV)
+├── robots.txt                  # Diretivas para crawlers
+├── sitemap.xml                 # Sitemap para SEO
+└── README.md                   # Este arquivo
 ```
 
 ---
 
-## Seções
+## Seções (na ordem da página)
 
 | Seção | Descrição |
 | --- | --- |
-| **Hero** | Abertura com nome, efeito typewriter e botões de ação (GitHub, LinkedIn) |
-| **Sobre mim** | 3 parágrafos com personalidade — quem é, o que faz, o que o move |
-| **Habilidades** | 5 blocos recolhíveis (`<details>`): Suporte e Infraestrutura de TI, Desenvolvimento de Software, Administrativo & Design, Certificação em Montagem e Manutenção de Computadores, Idiomas |
-| **Projetos** | Cards com screenshot, descrição, tags e link "Ver projeto" |
-| **Contato** | 5 ícones clicáveis: WhatsApp, Instagram, E-mail, LinkedIn, GitHub — mais botão de download do currículo |
+| **Hero** | Nome, linha de cargo, áreas de interesse, selo "Disponível para estágio", botões "Ver projetos" e "Baixar CV" |
+| **Projetos** | Cards com screenshot, papel no projeto, "O que eu fiz", tags e link do site. Há um card-modelo comentado no HTML para novos projetos |
+| **Habilidades** | Tags agrupadas (Front-end, Dados e back-end, Suporte e infraestrutura de TI, Ferramentas, Idiomas), separando "Na prática" de "Em estudo" |
+| **Formação** | Faixa compacta com 4 cursos |
+| **Sobre mim** | Texto curto e destaque do trabalho como técnico de TI |
+| **Contato** | WhatsApp, e-mail, LinkedIn, GitHub e download do CV |
 
 ---
 
@@ -48,57 +51,56 @@ portfoliolucas/
 
 ### Animações
 
-- **Hero:** elementos entram em sequência via CSS `@keyframes` com `animation-delay` crescente
-- **Typewriter:** alterna entre três textos usando `setTimeout` recursivo
-- **Scroll reveal:** seções entram com `translateY` + `opacity` via `IntersectionObserver` — executa apenas uma vez
-- **Stagger interno:** cards de Projetos e blocos de Habilidades aparecem com 150ms de delay entre eles
-- **Navbar ativa:** link do menu da seção visível recebe `.active` via cálculo de scroll (`updateActiveLink`)
+- **Hero:** elementos entram em sequência via `@keyframes` com atrasos curtos
+- **Scroll reveal:** seções e cards entram com `opacity` + `translateY` via `IntersectionObserver` (uma vez só)
+- **Movimento reduzido:** com `prefers-reduced-motion`, nada anima e tudo aparece direto
 
-### UI
+### Acessibilidade
 
-- Hover com borda neon em todos os cards
-- Navbar fixa com `backdrop-filter: blur` e `scroll-behavior: smooth`
-- Logo clicável que retorna ao hero
-- Seta animada no hero que navega para `#sobre`
-- Hamburger menu no mobile com animação ☰ → ✕ e botão CTA WhatsApp
-- **Modal/lightbox:** clique em qualquer screenshot de projeto abre a imagem ampliada (fecha com clique fora, botão ou `Esc`)
+- Link "Pular para o conteúdo" e contorno de foco ciano (`:focus-visible`)
+- Menu mobile com `aria-expanded`/`aria-controls`, fecha com `Esc`
+- Lightbox abre pelo teclado, prende o foco no botão Fechar e fecha com `Esc`
+- Ícones em SVG com `aria-hidden` e links com `aria-label`
 
 ### PWA
 
-- `manifest.json` configurado com nome, cores e ícone
-- Service Worker (`sw.js`) com cache offline
-- Instalável na tela inicial via Chrome/Safari
+- `manifest.json` com nome, cores e ícone
+- Service Worker (`sw.js`): HTML pela rede primeiro (conteúdo sempre novo) e demais arquivos pelo cache
 
 ### SEO / Compartilhamento
 
-- `<meta name="description">` para buscadores
-- Open Graph e Twitter Card para prévia no WhatsApp e redes sociais (`img/og-image.png`)
-- Dados estruturados Schema.org (`Person`) no `<head>` para exibição de logo nos resultados do Google
+- Title, description, canonical e `robots`
+- Open Graph e Twitter Card (`img/og-image.jpg`)
+- Dados estruturados Schema.org (`Person` + `WebSite`)
 - `robots.txt` e `sitemap.xml` na raiz
 
 ---
 
 ## Tecnologias
 
-- HTML5 semântico (`<main>`, `<header>`, `<section>`, `<article>`, `<address>`, `<footer>`)
+- HTML5 semântico (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<address>`, `<footer>`)
 - CSS3 com variáveis, Grid, Flexbox e `@keyframes`
 - JavaScript ES6+ puro (`IntersectionObserver`, Service Worker)
-- [Font Awesome 6.5](https://fontawesome.com) via CDN — ícones de contato e projetos
+- Ícones SVG inline com desenhos do [Font Awesome Free](https://fontawesome.com/license/free) (CC BY 4.0)
 - Fontes: [Inter](https://fonts.google.com/specimen/Inter) + [Orbitron](https://fonts.google.com/specimen/Orbitron) via Google Fonts
 
 ---
 
-## Deploy (Cloudflare)
+## Manutenção
 
-1. Faça upload de todos os arquivos na raiz do domínio `portfolio.limaatec.com.br`
-2. O Cloudflare já serve HTTPS — PWA e Service Worker funcionam na primeira visita
-3. Após cada deploy: **Cloudflare → Caching → Purge Everything**
-4. Após uns meses de pratica com o desenvolvimento estudei e estou aplicando o versionamento em meus projetos!
+- **Mudou `style.css` ou `script.js`?** Troque o `?v=` no `index.html` e no `sw.js`, e o nome do cache (`CACHE`) no `sw.js`.
+- **Trocou uma imagem?** Salve com outro nome (as imagens ficam 1 ano em cache).
+- **Atualizou o CV?** Basta substituir `img/cv-lucas-lima.pdf` (cache de 1 hora).
+- **Projeto novo?** Copie o card-modelo comentado na seção Projetos do `index.html`.
+
+## Deploy (Cloudflare Pages)
+
+O Cloudflare Pages está ligado ao repositório: cada `git push` na branch principal publica o site sozinho.
 
 ---
 
 ## Autor
 
-**Lucas Lima** — Desenvolvedor Web
+**Lucas Lima** — Estudante de TI e desenvolvedor front-end
 
 [LinkedIn](https://www.linkedin.com/in/limaatec) · [GitHub](https://github.com/limaatec) · lucasviniguimalima@gmail.com

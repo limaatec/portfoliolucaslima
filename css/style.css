@@ -36,6 +36,42 @@ body {
 }
 
 /* =========================================
+   ACESSIBILIDADE — foco do teclado e skip link
+   ========================================= */
+
+/* Contorno ciano bem visível em quem recebe foco pelo teclado.
+   :focus-visible não aparece no clique do mouse, só no Tab. */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 3px;
+}
+
+/* O <main> recebe foco pelo skip link; não precisa de contorno */
+main:focus {
+    outline: none;
+}
+
+/* "Pular para o conteúdo" — fica escondido acima da tela e
+   desce quando recebe foco (primeiro Tab da página) */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    z-index: 3000; /* acima da navbar e do modal */
+    padding: 10px 18px;
+    background: var(--accent-blue);
+    color: var(--bg-color);
+    font-weight: 700;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* =========================================
    ÍCONES SVG (sprite no início do <body>)
    1em = acompanham o font-size do elemento pai;
    currentColor = pegam a cor do texto do pai
@@ -87,17 +123,6 @@ body {
     height: 60px;
     width: auto;
     display: block;
-}
-
-.logo-text {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 1.8rem;
-    letter-spacing: 3px;
-    color: var(--text-main);
-}
-
-.logo-accent {
-    color: var(--accent-blue);
 }
 
 .nav-links {
@@ -769,6 +794,7 @@ address {
 
 /* Cada ícone clicável */
 .contact-icon {
+    display: inline-flex; /* caixa do tamanho do ícone (contorno de foco justo) */
     font-size: 2.2rem;
     color: var(--text-dim);
     text-decoration: none;
@@ -833,17 +859,6 @@ footer {
     margin-top: 2rem;
 }
 
-/* Link do currículo no footer */
-.footer-link {
-    color: var(--text-dim);
-    text-decoration: none;
-    transition: color 0.3s;
-}
-
-.footer-link:hover {
-    color: var(--accent-blue);
-}
-
 /* =========================================
    MODAL — lightbox de imagens
    ========================================= */
@@ -865,7 +880,11 @@ footer {
     animation: fadeIn 0.2s ease;
 }
 
+/* width/height auto + max-* = a imagem encolhe para caber na tela
+   sem distorcer (os atributos width/height do HTML só reservam espaço) */
 .modal-img {
+    width: auto;
+    height: auto;
     max-width: 90vw;
     max-height: 85vh;
     border-radius: 10px;
@@ -897,9 +916,21 @@ footer {
     to   { opacity: 1; }
 }
 
-/* Cursor pointer nas imagens dos cards */
-.project-img {
+/* Botão em volta da imagem do card: permite abrir o lightbox
+   também pelo teclado (Tab + Enter). Sem visual de botão. */
+.project-img-btn {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
     cursor: zoom-in;
+}
+
+/* O card tem overflow: hidden, então o contorno de foco fica
+   para dentro (offset negativo) para não ser cortado */
+.project-img-btn:focus-visible {
+    outline-offset: -3px;
 }
 
 /* =========================================
@@ -988,11 +1019,6 @@ footer {
         height: 48px;
     }
 
-    .logo-text {
-        font-size: 1.4rem;
-        letter-spacing: 2px;
-    }
-
     /* Menu oculto por padrão, aparece com a classe .open */
     .nav-links {
         display: none;
@@ -1053,5 +1079,47 @@ footer {
     /* Ícones de contato com menos espaço */
     .contact-icons {
         gap: 2rem;
+    }
+}
+
+/* =========================================
+   MOVIMENTO REDUZIDO
+   Quem ativa "reduzir movimento" no sistema
+   (Windows, macOS, Android, iOS) vê a página
+   sem animações: tudo aparece direto.
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+
+    /* Rolagem instantânea ao clicar nos links do menu */
+    html {
+        scroll-behavior: auto;
+    }
+
+    /* Desliga todas as animações e transições
+       (entrada do hero, cursor piscando, modal...) */
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    /* Seções e cards já aparecem visíveis, sem o "subir" do scroll */
+    .hidden,
+    [data-animate] {
+        opacity: 1;
+        transform: none;
+    }
+
+    /* Sem o efeito de "subir" no hover */
+    .section-card:hover,
+    .project-card:hover,
+    .btn-primary:hover,
+    .btn-secondary:hover,
+    .project-link:hover,
+    .contact-icon:hover,
+    .curriculo-cta__btn:hover,
+    .modal-close:hover {
+        transform: none;
     }
 }

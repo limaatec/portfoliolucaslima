@@ -70,6 +70,9 @@
          style.css ou script.js, senão quem já visitou continua com o antigo.
          Atualize também o mesmo número na lista do sw.js. -->
     <link rel="stylesheet" href="css/style.css?v=2">
+    <!-- Sem JavaScript, as seções nunca ganhariam a classe que as mostra
+         (animação de entrada). Este estilo garante que tudo apareça. -->
+    <noscript><style>.hidden, [data-animate] { opacity: 1; transform: none; }</style></noscript>
 
     <!-- =====================================================
          DADOS ESTRUTURADOS (Schema.org / JSON-LD)
@@ -122,6 +125,10 @@
     </script>
 </head>
 <body>
+
+    <!-- Link "pular": fica escondido e aparece no primeiro Tab.
+         Leva direto ao conteúdo sem passar por todos os links do menu. -->
+    <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
 
     <!-- ============================================================
          ÍCONES SVG (sprite) — cada <symbol> é um ícone desenhado uma vez.
@@ -243,9 +250,12 @@
 
                     <!-- Card: Site Clínica Médica MP -->
                     <article class="project-card" data-animate>
-                        <img src="img/projetos/clinica-mp.webp"
-                             alt="Página inicial do site da Clínica Médica MP" class="project-img"
-                             width="1280" height="800" loading="lazy" decoding="async">
+                        <!-- Botão em volta da imagem: clique (ou Enter) amplia no lightbox -->
+                        <button type="button" class="project-img-btn" aria-label="Ampliar imagem: Site Clínica Médica MP">
+                            <img src="img/projetos/clinica-mp.webp"
+                                 alt="Página inicial do site da Clínica Médica MP" class="project-img"
+                                 width="1280" height="800" loading="lazy" decoding="async">
+                        </button>
                         <div class="project-body">
                             <h3>Site Clínica Médica MP</h3>
                             <p class="project-desc">Site institucional para clínica médica, com especialidades, equipe e agendamento de consultas.</p>
@@ -280,9 +290,12 @@
 
                     <!-- Card: Mega Cartuchos Papelaria -->
                     <article class="project-card" data-animate>
-                        <img src="img/projetos/mega-cartuchos.webp"
-                             alt="Página inicial do site da Mega Cartuchos Papelaria" class="project-img"
-                             width="1280" height="800" loading="lazy" decoding="async">
+                        <!-- Botão em volta da imagem: clique (ou Enter) amplia no lightbox -->
+                        <button type="button" class="project-img-btn" aria-label="Ampliar imagem: Mega Cartuchos Papelaria">
+                            <img src="img/projetos/mega-cartuchos.webp"
+                                 alt="Página inicial do site da Mega Cartuchos Papelaria" class="project-img"
+                                 width="1280" height="800" loading="lazy" decoding="async">
+                        </button>
                         <div class="project-body">
                             <h3>Mega Cartuchos Papelaria</h3>
                             <p class="project-desc">Site institucional estático para papelaria, apresentando produtos e serviços.</p>
@@ -320,6 +333,7 @@
                          MODELO DE CARD — copie o bloco abaixo (sem os
                          marcadores de comentário) quando tiver um projeto novo.
 
+                         - aria-label do botão da imagem: "Ampliar imagem: " + nome.
                          - <img src>: screenshot em .webp na pasta img/projetos/,
                            com 1280x800 px e menos de 120 KB.
                          - alt: descreva o que aparece na imagem.
@@ -332,13 +346,13 @@
                          - "Ver projeto": link do site no ar. O texto dentro do
                            .sr-only só é lido por leitores de tela.
                          - "Ver código": link do repositório. Apague se for privado.
-                         - O texto "Ampliar imagem: ..." do botão da imagem e o
-                           .sr-only dos links precisam do nome do projeto.
 
                     <article class="project-card" data-animate>
-                        <img src="img/projetos/NOME-DO-ARQUIVO.webp"
-                             alt="Página inicial do site NOME DO PROJETO" class="project-img"
-                             width="1280" height="800" loading="lazy" decoding="async">
+                        <button type="button" class="project-img-btn" aria-label="Ampliar imagem: NOME DO PROJETO">
+                            <img src="img/projetos/NOME-DO-ARQUIVO.webp"
+                                 alt="Página inicial do site NOME DO PROJETO" class="project-img"
+                                 width="1280" height="800" loading="lazy" decoding="async">
+                        </button>
                         <div class="project-body">
                             <h3>NOME DO PROJETO</h3>
                             <p class="project-desc">Uma frase dizendo o que é o projeto.</p>
@@ -357,10 +371,10 @@
                             </ul>
                             <div class="project-links">
                                 <a href="https://ENDERECO-DO-SITE" target="_blank" rel="noopener noreferrer" class="project-link">
-                                    Ver projeto<span class="sr-only">: NOME DO PROJETO (abre em nova aba)</span>
+                                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right-from-square"></use></svg> Ver projeto<span class="sr-only">: NOME DO PROJETO (abre em nova aba)</span>
                                 </a>
                                 <a href="https://github.com/limaatec/NOME-DO-REPO" target="_blank" rel="noopener noreferrer" class="project-link project-link--outline">
-                                    Ver código<span class="sr-only">: NOME DO PROJETO (abre em nova aba)</span>
+                                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"></use></svg> Ver código<span class="sr-only">: NOME DO PROJETO (abre em nova aba)</span>
                                 </a>
                             </div>
                         </div>
@@ -549,10 +563,13 @@
         <p>&copy; 2026 Lucas Lima. Estudante de TI | Front-End.</p>
     </footer>
 
-    <!-- MODAL — lightbox para expandir imagens dos projetos -->
-    <div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-label="Imagem do projeto">
-        <button class="modal-close" id="modalClose" aria-label="Fechar">&times;</button>
-        <img class="modal-img" id="modalImg" src="" alt="">
+    <!-- MODAL — lightbox para ampliar as imagens dos projetos.
+         Fecha no "×", clicando fora ou com ESC. Enquanto aberto, o foco do
+         teclado fica preso no botão Fechar (ver js/script.js).
+         O src e o alt da imagem são preenchidos pelo JS ao abrir. -->
+    <div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-label="Imagem ampliada do projeto">
+        <button type="button" class="modal-close" id="modalClose" aria-label="Fechar">&times;</button>
+        <img class="modal-img" id="modalImg" alt="" width="1280" height="800">
     </div>
 
     <!-- defer: baixa o JS em paralelo e só executa depois do HTML pronto -->
