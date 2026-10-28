@@ -26,7 +26,7 @@ portfoliolucas/
 ├── manifest.json               # Configuração do PWA
 ├── sw.js                       # Service Worker (cache offline)
 ├── _headers                    # Cabeçalhos de cache do Cloudflare Pages
-├── _redirects                  # Redirecionamentos (link antigo do CV)
+├── _redirects                  # Redirecionamentos (link antigo do currículo)
 ├── robots.txt                  # Diretivas para crawlers
 ├── sitemap.xml                 # Sitemap para SEO
 └── README.md                   # Este arquivo
@@ -38,12 +38,13 @@ portfoliolucas/
 
 | Seção | Descrição |
 | --- | --- |
-| **Hero** | Nome, linha de cargo, áreas de interesse, selo "Disponível para estágio", botões "Ver projetos" e "Baixar CV" |
-| **Projetos** | Cards com screenshot, papel no projeto, "O que eu fiz", tags e link do site. Há um card-modelo comentado no HTML para novos projetos |
-| **Habilidades** | Tags agrupadas (Front-end, Dados e back-end, Suporte e infraestrutura de TI, Ferramentas, Idiomas), separando "Na prática" de "Em estudo" |
-| **Formação** | Faixa compacta com 4 cursos |
+| **Hero** | Nome, linha de cargo, áreas de interesse, selo "Disponível para estágio", botões "Ver projetos" e "Baixar currículo" |
 | **Sobre mim** | Texto curto e destaque do trabalho como técnico de TI |
-| **Contato** | WhatsApp, e-mail, LinkedIn, GitHub e download do CV |
+| **Formação** | Dois grupos compactos: Acadêmica (ADS e técnico, com período) e Cursos e certificações |
+| **Habilidades** | Tags agrupadas (Front-end; Dados e back-end; Suporte e infraestrutura de TI; Ferramentas; Idiomas), separando "Na prática", "Formação" e "Em estudo" |
+| **Projetos** | Cards com screenshot, papel no projeto, "O que eu fiz", tags e link do site |
+| **Contato** | WhatsApp, e-mail, LinkedIn, GitHub e download do currículo |
+| **Serviços** | Link para o limaatec.com.br, para ver o site funcionando |
 
 ---
 
@@ -90,8 +91,9 @@ portfoliolucas/
 
 - **Mudou `style.css` ou `script.js`?** Troque o `?v=` no `index.html` e no `sw.js`, e o nome do cache (`CACHE`) no `sw.js`.
 - **Trocou uma imagem?** Salve com outro nome (as imagens ficam 1 ano em cache).
-- **Atualizou o CV?** Basta substituir `img/cv-lucas-lima.pdf` (cache de 1 hora).
-- **Projeto novo?** Copie o card-modelo comentado na seção Projetos do `index.html`.
+- **Atualizou o currículo?** Basta substituir `img/cv-lucas-lima.pdf` (cache de 1 hora).
+- **Projeto novo?** Copie um `<article class="project-card">` da seção Projetos e troque textos, links e imagem (screenshot 1280×800 em `.webp`, menos de 120 KB, na pasta `img/projetos/`).
+- **Repositório público?** Adicione no card um link "Ver código" com `class="project-link project-link--outline"` e o ícone `#i-code`.
 
 ## Deploy (Cloudflare Pages)
 

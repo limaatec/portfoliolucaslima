@@ -1,7 +1,5 @@
 /* =========================================
    VARIÁVEIS GLOBAIS
-   Centralizadas aqui para fácil manutenção —
-   mudar uma cor reflete em todo o site
    ========================================= */
 :root {
     --bg-color:      #050505;
@@ -13,12 +11,10 @@
     --border-accent: rgba(0, 212, 255, 0.2);
 }
 
-/* scroll suave ao clicar nos links de âncora (#sobre, #projetos etc.) */
 html {
     scroll-behavior: smooth;
 }
 
-/* Reset básico — remove margens e padding padrão do navegador */
 * {
     margin: 0;
     padding: 0;
@@ -30,35 +26,28 @@ body {
     color: var(--text-main);
     font-family: 'Inter', sans-serif;
     line-height: 1.6;
-    /* suaviza fontes no Chrome/Safari e Firefox */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
 /* =========================================
-   ACESSIBILIDADE — foco do teclado e skip link
+   ACESSIBILIDADE
    ========================================= */
-
-/* Contorno ciano bem visível em quem recebe foco pelo teclado.
-   :focus-visible não aparece no clique do mouse, só no Tab. */
 a:focus-visible,
 button:focus-visible {
     outline: 2px solid var(--accent-blue);
     outline-offset: 3px;
 }
 
-/* O <main> recebe foco pelo skip link; não precisa de contorno */
 main:focus {
     outline: none;
 }
 
-/* "Pular para o conteúdo" — fica escondido acima da tela e
-   desce quando recebe foco (primeiro Tab da página) */
 .skip-link {
     position: absolute;
     top: -100px;
     left: 1rem;
-    z-index: 3000; /* acima da navbar e do modal */
+    z-index: 3000;
     padding: 10px 18px;
     background: var(--accent-blue);
     color: var(--bg-color);
@@ -72,15 +61,13 @@ main:focus {
 }
 
 /* =========================================
-   ÍCONES SVG (sprite no início do <body>)
-   1em = acompanham o font-size do elemento pai;
-   currentColor = pegam a cor do texto do pai
+   ÍCONES SVG
    ========================================= */
 .icon {
     width: 1em;
     height: 1em;
     fill: currentColor;
-    vertical-align: -0.125em; /* alinha com a linha do texto */
+    vertical-align: -0.125em;
     flex-shrink: 0;
 }
 
@@ -88,14 +75,14 @@ main:focus {
    NAVBAR
    ========================================= */
 .navbar {
-    position: fixed;    /* fica no topo mesmo ao rolar */
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     background: rgba(5, 5, 5, 0.88);
-    backdrop-filter: blur(12px); /* efeito de vidro fosco */
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border-accent);
-    z-index: 1000; /* garante que fique acima de todo o conteúdo */
+    z-index: 1000;
     display: flex;
     justify-content: center;
 }
@@ -111,7 +98,6 @@ main:focus {
     gap: 0;
 }
 
-/* Logo — link que volta ao topo */
 .logo {
     text-decoration: none;
     display: flex;
@@ -130,7 +116,7 @@ main:focus {
     list-style: none;
     gap: 2.5rem;
     justify-content: center;
-    align-items: center; /* alinha o botão "Baixar CV" com os links de texto */
+    align-items: center;
 }
 
 .nav-links a {
@@ -141,7 +127,6 @@ main:focus {
     transition: color 0.3s, text-shadow 0.3s;
 }
 
-/* Link ativo (seção visível) e hover recebem destaque neon */
 .nav-links a:hover,
 .nav-links a.active {
     color: var(--accent-blue);
@@ -149,10 +134,10 @@ main:focus {
 }
 
 /* =========================================
-   HAMBURGER — visível apenas no mobile
+   HAMBURGER (menu mobile)
    ========================================= */
 .hamburger {
-    display: none; /* escondido no desktop */
+    display: none;
     flex-direction: column;
     justify-content: center;
     gap: 5px;
@@ -163,25 +148,22 @@ main:focus {
     border-radius: 6px;
 }
 
-/* Cada traço do hamburger */
 .hamburger span {
     display: block;
     width: 22px;
     height: 2px;
     background: var(--accent-blue);
     border-radius: 2px;
-    box-shadow: 0 0 8px var(--accent-blue); /* brilho neon */
+    box-shadow: 0 0 8px var(--accent-blue);
     transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
-/* Animação para virar X quando o menu está aberto */
 .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
 .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 /* =========================================
-   CTA DO MENU — botão "Baixar CV"
-   Fica em destaque no desktop e no mobile
+   CTA DO MENU
    ========================================= */
 .nav-cta {
     display: block;
@@ -196,6 +178,7 @@ main:focus {
     letter-spacing: 1px;
     text-decoration: none;
     text-shadow: none !important;
+    white-space: nowrap;
     transition: box-shadow 0.3s;
 }
 
@@ -204,7 +187,7 @@ main:focus {
 }
 
 /* =========================================
-   HERO — primeira tela completa
+   HERO
    ========================================= */
 .hero {
     min-height: 100svh;
@@ -217,11 +200,6 @@ main:focus {
     position: relative;
 }
 
-/* Os atrasos (delays) das animações do hero são curtos de propósito:
-   o navegador só conta o texto como "carregado" (LCP) quando ele aparece,
-   então atraso longo deixaria a página com nota pior no Lighthouse. */
-
-/* "Olá, eu sou" — texto pequeno acima do nome */
 .hero-greeting {
     font-size: 1rem;
     color: var(--accent-blue);
@@ -230,31 +208,26 @@ main:focus {
     animation: fadeUp 0.5s ease 0s both;
 }
 
-/* Nome principal */
 .hero-name {
     font-family: 'Orbitron', sans-serif;
-    /* clamp(mínimo, preferido, máximo) — tamanho responsivo */
     font-size: clamp(2.2rem, 6vw, 4rem);
     letter-spacing: 4px;
     margin: 0.4rem 0 1rem;
     animation: fadeUp 0.5s ease 0.05s both;
 }
 
-/* Linha de cargo (texto fixo) */
 .hero-role {
     font-size: clamp(1rem, 2.5vw, 1.3rem);
     color: var(--text-dim);
     animation: fadeUp 0.5s ease 0.1s both;
 }
 
-/* Cursor piscante no fim da linha de cargo (só enfeite) */
 .cursor {
     color: var(--accent-blue);
     margin-left: 2px;
     animation: blink 0.8s step-end infinite;
 }
 
-/* Subtítulo — 1 frase sobre o que eu faço */
 .hero-subtitle {
     max-width: 640px;
     margin: 1rem auto 0;
@@ -262,7 +235,6 @@ main:focus {
     animation: fadeUp 0.5s ease 0.15s both;
 }
 
-/* Chips de interesse — mesmo visual das tags dos projetos */
 .hero-chips {
     justify-content: center;
     max-width: 640px;
@@ -270,7 +242,6 @@ main:focus {
     animation: fadeUp 0.5s ease 0.2s both;
 }
 
-/* Selo "Disponível para estágio" — pílula com ponto ciano aceso */
 .hero-badge {
     display: inline-flex;
     align-items: center;
@@ -291,10 +262,9 @@ main:focus {
     height: 8px;
     border-radius: 50%;
     background: var(--accent-blue);
-    box-shadow: 0 0 8px var(--accent-blue); /* brilho neon */
+    box-shadow: 0 0 8px var(--accent-blue);
 }
 
-/* Botões de ação do hero */
 .hero-cta {
     display: flex;
     gap: 1rem;
@@ -304,7 +274,6 @@ main:focus {
     animation: fadeUp 0.5s ease 0.3s both;
 }
 
-/* Botão primário — fundo ciano cheio (mesma receita do botão do menu) */
 .btn-primary {
     padding: 12px 28px;
     background: var(--accent-blue);
@@ -328,7 +297,6 @@ main:focus {
     transform: translateY(-2px);
 }
 
-/* Ícones do GitHub e LinkedIn abaixo dos botões */
 .hero-social {
     display: flex;
     justify-content: center;
@@ -341,7 +309,6 @@ main:focus {
     font-size: 1.6rem;
 }
 
-/* Botão secundário — contorno azul transparente */
 .btn-secondary {
     padding: 12px 28px;
     background: transparent;
@@ -366,16 +333,13 @@ main:focus {
 }
 
 /* =========================================
-   KEYFRAMES — animações reutilizadas
+   KEYFRAMES
    ========================================= */
-
-/* Entrada de baixo para cima com fade */
 @keyframes fadeUp {
     from { opacity: 0; transform: translateY(20px); }
     to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Cursor piscante */
 @keyframes blink {
     50% { opacity: 0; }
 }
@@ -390,12 +354,10 @@ main:focus {
     margin-right: auto;
 }
 
-/* scroll-margin-top evita que a navbar cubra o título da seção ao navegar */
 section {
     scroll-margin-top: 100px;
 }
 
-/* Card base de cada seção */
 .section-card {
     margin-bottom: 3rem;
     padding: 2.5rem;
@@ -405,14 +367,12 @@ section {
     transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-/* Hover: borda acende em neon e card sobe levemente */
 .section-card:hover {
     border-color: var(--accent-blue);
     box-shadow: 0 0 28px rgba(0, 212, 255, 0.08);
     transform: translateY(-6px);
 }
 
-/* Título de cada seção */
 .glow-text {
     font-family: 'Orbitron', sans-serif;
     color: var(--accent-blue);
@@ -425,21 +385,17 @@ section {
 /* =========================================
    ANIMAÇÕES DE ENTRADA (controladas pelo JS)
    ========================================= */
-
-/* Estado inicial — invisível e deslocado para baixo */
 .hidden {
     opacity: 0;
     transform: translateY(24px);
     transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
-/* Estado final — visível na posição correta */
 .show {
     opacity: 1;
     transform: translateY(0);
 }
 
-/* Cards internos com efeito cascata (stagger) */
 [data-animate] {
     opacity: 0;
     transform: translateY(16px);
@@ -454,7 +410,6 @@ section {
 /* =========================================
    SEÇÃO: SOBRE MIM
    ========================================= */
-
 .sobre-content {
     display: flex;
     flex-direction: row;
@@ -489,8 +444,6 @@ section {
     line-height: 1.85;
 }
 
-/* Destaque do diferencial (suporte de TI) — mesmo visual dos blocos
-   de habilidades, com uma borda ciano à esquerda para chamar atenção */
 .sobre-destaque {
     border: 1px solid var(--border-accent);
     border-left: 3px solid var(--accent-blue);
@@ -506,7 +459,6 @@ section {
 /* =========================================
    SEÇÃO: HABILIDADES
    ========================================= */
-/* Legenda curta explicando "Na prática" e "Em estudo" */
 .skills-intro {
     color: var(--text-dim);
     margin-bottom: 1.5rem;
@@ -517,15 +469,12 @@ section {
     font-weight: 500;
 }
 
-/* Grade de grupos: quantas colunas couberem com no mínimo 260px cada.
-   O min(260px, 100%) evita estourar a tela em celulares bem estreitos. */
 .skills-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
     gap: 1rem;
 }
 
-/* Caixa de cada grupo (também usada nos itens da Formação) */
 .skill-item {
     border: 1px solid var(--border-accent);
     border-radius: 10px;
@@ -539,7 +488,6 @@ section {
     box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
 }
 
-/* Nome do grupo (Front-end, Ferramentas...) */
 .skill-item h3 {
     font-size: 1rem;
     color: var(--text-main);
@@ -552,8 +500,6 @@ section {
     line-height: 1.7;
 }
 
-/* Rótulo de status ("Na prática", "Formação", "Em estudo") —
-   mesmo visual do rótulo "O que eu fiz" dos projetos */
 .project-body .project-label,
 .skill-item .skill-status {
     font-size: 0.72rem;
@@ -566,14 +512,10 @@ section {
     margin: 0.75rem 0 0.4rem;
 }
 
-/* "Em estudo" fica mais apagado e com borda tracejada:
-   mostra que ainda não é algo que eu já domino */
 .skill-item .skill-status--estudo {
     color: var(--text-dim);
 }
 
-/* .skill-item na frente aumenta a prioridade da regra: sem ele,
-   a regra geral de .tag-list li (que vem depois) ganharia */
 .skill-item .tag-list--estudo li {
     border-style: dashed;
     border-color: rgba(160, 160, 160, 0.5);
@@ -581,16 +523,27 @@ section {
 }
 
 /* =========================================
-   SEÇÃO: FORMAÇÃO — faixa compacta
+   SEÇÃO: FORMAÇÃO
    ========================================= */
+.formacao-grupo {
+    font-size: 0.85rem;
+    color: var(--text-main);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.75rem;
+}
+
+.formacao-list + .formacao-grupo {
+    margin-top: 1.75rem;
+}
+
 .formacao-list {
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
     gap: 1rem;
 }
 
-/* Cada item empilha curso, instituição e status */
 .formacao-item {
     display: flex;
     flex-direction: column;
@@ -608,7 +561,6 @@ section {
     font-size: 0.9rem;
 }
 
-/* Status empurrado para baixo, alinhando as pílulas entre os itens */
 .formacao-status {
     margin-top: auto;
 }
@@ -622,12 +574,11 @@ section {
     gap: 1.5rem;
 }
 
-/* Card de projeto — sem padding no topo para a imagem sangrar até a borda */
 .project-card {
     background: rgba(0, 212, 255, 0.03);
     border: 1px solid var(--border-accent);
     border-radius: 10px;
-    overflow: hidden; /* faz a imagem respeitar o border-radius */
+    overflow: hidden;
     transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
     display: flex;
     flex-direction: column;
@@ -639,25 +590,22 @@ section {
     transform: translateY(-4px);
 }
 
-/* Screenshot do projeto */
 .project-img {
     width: 100%;
     height: 180px;
-    object-fit: cover; /* recorta a imagem para preencher sem distorcer */
-    object-position: top center; /* mostra o topo do site (menu e chamada) */
+    object-fit: cover;
+    object-position: top center;
     display: block;
     border-bottom: 1px solid var(--border-accent);
-    /* Fundo de fallback caso a imagem ainda não exista */
     background: rgba(0, 212, 255, 0.05);
 }
 
-/* Corpo do card — padding e conteúdo textual */
 .project-body {
     padding: 1.5rem;
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    flex: 1; /* ocupa o espaço restante para alinhar links no rodapé */
+    flex: 1;
 }
 
 .project-body h3 {
@@ -672,18 +620,15 @@ section {
     line-height: 1.7;
 }
 
-/* "Papel:" em branco para destacar do resto do texto */
 .project-role strong {
     color: var(--text-main);
     font-weight: 500;
 }
 
-/* Rótulo "O que eu fiz" (cor e tamanho vêm da regra de .skill-status) */
 .project-body .project-label {
     margin-bottom: 0.25rem;
 }
 
-/* Lista "O que eu fiz" com marcador ciano no lugar da bolinha padrão */
 .project-done ul {
     list-style: none;
 }
@@ -700,8 +645,6 @@ section {
     color: var(--accent-blue);
 }
 
-/* Tags de tecnologia (projetos) e chips (hero e habilidades).
-   As duas classes usam o mesmo visual de "pílula" com borda ciano. */
 .project-tags,
 .tag-list {
     display: flex;
@@ -721,19 +664,16 @@ section {
     white-space: nowrap;
 }
 
-/* Algumas tags de habilidades são longas: deixa quebrar linha
-   para não criar rolagem horizontal em telas de 360px */
 .tag-list li {
     white-space: normal;
 }
 
-/* Links de ação do card (Ver projeto / Ver código) */
 .project-links {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 0.75rem;
-    margin-top: auto; /* empurra os botões para o rodapé do card */
+    margin-top: auto;
     padding-top: 0.25rem;
 }
 
@@ -758,7 +698,6 @@ section {
     transform: translateY(-1px);
 }
 
-/* Variante contorno (GitHub) */
 .project-link--outline {
     background: transparent;
     color: var(--accent-blue);
@@ -777,14 +716,12 @@ address {
     font-style: normal;
 }
 
-/* Subtítulo da seção */
 .contact-intro {
     color: var(--text-dim);
     margin-bottom: 2rem;
     text-align: center;
 }
 
-/* Ícones de contato centralizados */
 .contact-icons {
     display: flex;
     justify-content: center;
@@ -792,23 +729,19 @@ address {
     flex-wrap: wrap;
 }
 
-/* Cada ícone clicável */
 .contact-icon {
-    display: inline-flex; /* caixa do tamanho do ícone (contorno de foco justo) */
+    display: inline-flex;
     font-size: 2.2rem;
     color: var(--text-dim);
     text-decoration: none;
     transition: color 0.3s, transform 0.3s;
 }
 
-/* Hover: acende em neon e sobe levemente */
 .contact-icon:hover {
     color: var(--accent-blue);
     transform: translateY(-4px);
 }
 
-/* O brilho neon do ícone SVG usa drop-shadow
-   (text-shadow só funciona em texto, não em SVG) */
 .contact-icon .icon {
     transition: filter 0.3s;
 }
@@ -860,7 +793,7 @@ footer {
 }
 
 /* =========================================
-   MODAL — lightbox de imagens
+   MODAL
    ========================================= */
 .modal-overlay {
     display: none;
@@ -880,8 +813,6 @@ footer {
     animation: fadeIn 0.2s ease;
 }
 
-/* width/height auto + max-* = a imagem encolhe para caber na tela
-   sem distorcer (os atributos width/height do HTML só reservam espaço) */
 .modal-img {
     width: auto;
     height: auto;
@@ -916,8 +847,6 @@ footer {
     to   { opacity: 1; }
 }
 
-/* Botão em volta da imagem do card: permite abrir o lightbox
-   também pelo teclado (Tab + Enter). Sem visual de botão. */
 .project-img-btn {
     display: block;
     width: 100%;
@@ -927,16 +856,12 @@ footer {
     cursor: zoom-in;
 }
 
-/* O card tem overflow: hidden, então o contorno de foco fica
-   para dentro (offset negativo) para não ser cortado */
 .project-img-btn:focus-visible {
     outline-offset: -3px;
 }
 
 /* =========================================
    UTILITÁRIO — texto só para leitor de tela
-   Some da tela, mas continua sendo lido
-   (ex.: "Ver projeto: Nome do projeto")
    ========================================= */
 .sr-only {
     position: absolute;
@@ -952,12 +877,18 @@ footer {
 
 /* =========================================
    RESPONSIVIDADE — tablet (769px a 1024px)
-   Menos espaço entre os links para caber
-   o menu inteiro + o botão "Baixar CV"
    ========================================= */
 @media (min-width: 769px) and (max-width: 1024px) {
     .nav-links {
-        gap: 1.25rem;
+        gap: 1rem;
+    }
+
+    .nav-links a {
+        font-size: 0.85rem;
+    }
+
+    .nav-cta {
+        padding: 8px 14px;
     }
 }
 
@@ -965,13 +896,10 @@ footer {
    RESPONSIVIDADE — mobile (até 768px)
    ========================================= */
 @media (max-width: 768px) {
-
-    /* Hero ocupa a tela toda com menos padding lateral */
     .hero {
         padding: 140px 6% 5rem;
     }
 
-    /* Botões do hero empilhados em coluna */
     .hero-cta {
         flex-direction: column;
         align-items: center;
@@ -980,23 +908,28 @@ footer {
     .btn-primary,
     .btn-secondary {
         width: 100%;
-        max-width: 260px;
+        max-width: 280px;
+        padding-left: 16px;
+        padding-right: 16px;
         justify-content: center;
         text-align: center;
     }
 
-    /* Container com padding menor para aproveitar a tela */
+    .curriculo-cta__btn {
+        padding-left: 16px;
+        padding-right: 16px;
+        letter-spacing: 0.5px;
+    }
+
     .container {
         padding: 0 5%;
         padding-top: 90px;
     }
 
-    /* Compensa a navbar menor no mobile */
     section {
         scroll-margin-top: 90px;
     }
 
-    /* Navbar — logo + hamburger em linha */
     .navbar {
         padding: 0;
     }
@@ -1010,7 +943,6 @@ footer {
         gap: 0;
     }
 
-    /* Exibe o botão hamburger no mobile */
     .hamburger {
         display: flex;
     }
@@ -1019,7 +951,6 @@ footer {
         height: 48px;
     }
 
-    /* Menu oculto por padrão, aparece com a classe .open */
     .nav-links {
         display: none;
         width: 100%;
@@ -1047,7 +978,6 @@ footer {
         white-space: normal;
     }
 
-    /* Botão "Baixar CV" ocupa a largura toda no menu mobile */
     .nav-cta-item {
         margin-top: 0.75rem;
     }
@@ -1071,12 +1001,10 @@ footer {
         height: 150px;
     }
 
-    /* Projetos em coluna única no mobile */
     .projects-grid {
         grid-template-columns: 1fr;
     }
 
-    /* Ícones de contato com menos espaço */
     .contact-icons {
         gap: 2rem;
     }
@@ -1084,19 +1012,12 @@ footer {
 
 /* =========================================
    MOVIMENTO REDUZIDO
-   Quem ativa "reduzir movimento" no sistema
-   (Windows, macOS, Android, iOS) vê a página
-   sem animações: tudo aparece direto.
    ========================================= */
 @media (prefers-reduced-motion: reduce) {
-
-    /* Rolagem instantânea ao clicar nos links do menu */
     html {
         scroll-behavior: auto;
     }
 
-    /* Desliga todas as animações e transições
-       (entrada do hero, cursor piscando, modal...) */
     *,
     *::before,
     *::after {
@@ -1104,14 +1025,12 @@ footer {
         transition: none !important;
     }
 
-    /* Seções e cards já aparecem visíveis, sem o "subir" do scroll */
     .hidden,
     [data-animate] {
         opacity: 1;
         transform: none;
     }
 
-    /* Sem o efeito de "subir" no hover */
     .section-card:hover,
     .project-card:hover,
     .btn-primary:hover,

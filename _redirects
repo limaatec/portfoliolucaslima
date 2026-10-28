@@ -1,11 +1,4 @@
-# =====================================================================
-# _redirects — redirecionamentos do Cloudflare Pages
-# Formato: caminho-antigo  caminho-novo  código
-# 301 = mudança permanente (o Google e o navegador passam a usar o novo).
-# Documentação: https://developers.cloudflare.com/pages/configuration/redirects/
-# =====================================================================
+# Redirecionamentos do Cloudflare Pages
 
-# O CV mudou de nome (sem espaços). O link antigo pode estar salvo em
-# candidaturas já enviadas, então ele continua funcionando. O espaço
-# do nome antigo aparece como %20 (forma codificada da URL).
+# Link antigo do currículo (%20 = espaço no nome)
 /img/CV%20LUCAS%20LIMA.pdf  /img/cv-lucas-lima.pdf  301

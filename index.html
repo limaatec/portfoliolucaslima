@@ -1,29 +1,18 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <!-- =====================================================
-         META BÁSICAS
-         ===================================================== -->
+    <!-- META BÁSICAS -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- =====================================================
-         SEO — título e descrição (Google e compartilhamentos)
-         Título com até 60 caracteres e descrição com até 160,
-         senão o Google corta o texto no resultado da busca.
-         ===================================================== -->
+    <!-- SEO -->
     <title>Lucas Lima | Estudante de TI e Front-End</title>
     <meta name="description" content="Lucas Lima, técnico em Informática e estudante de ADS. Busco estágio em TI: front-end, dados e desenvolvimento de software. Veja meus projetos.">
     <meta name="author" content="Lucas Lima">
-    <!-- index, follow = pode indexar e seguir os links;
-         max-image-preview:large = libera prévia grande de imagens -->
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <!-- canonical = endereço oficial da página (sempre com a barra no fim) -->
     <link rel="canonical" href="https://portfolio.limaatec.com.br/">
 
-    <!-- =====================================================
-         PWA — instalação como aplicativo
-         ===================================================== -->
+    <!-- PWA -->
     <meta name="theme-color" content="#00d4ff">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" href="img/logo.png">
@@ -32,12 +21,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Limaa.tec">
 
-    <!-- =====================================================
-         OPEN GRAPH — prévia no WhatsApp, Facebook, Telegram
-         ===================================================== -->
-    <!-- Título e descrição iguais aos de cima, para a prévia bater com o Google.
-         A imagem tem 1200x630 e ~60 KB (o WhatsApp ignora imagens muito pesadas).
-         og:url precisa ser IGUAL ao canonical, inclusive a barra no fim. -->
+    <!-- OPEN GRAPH / TWITTER (prévia ao compartilhar o link) -->
     <meta property="og:type"        content="website">
     <meta property="og:title"       content="Lucas Lima | Estudante de TI e Front-End">
     <meta property="og:description" content="Lucas Lima, técnico em Informática e estudante de ADS. Busco estágio em TI: front-end, dados e desenvolvimento de software. Veja meus projetos.">
@@ -50,41 +34,22 @@
     <meta property="og:locale"      content="pt_BR">
     <meta property="og:site_name"   content="Lucas Lima | Portfólio">
 
-    <!-- Twitter Card (também lido pelo WhatsApp e Telegram) -->
     <meta name="twitter:card"        content="summary_large_image">
     <meta name="twitter:title"       content="Lucas Lima | Estudante de TI e Front-End">
     <meta name="twitter:description" content="Lucas Lima, técnico em Informática e estudante de ADS. Busco estágio em TI: front-end, dados e desenvolvimento de software. Veja meus projetos.">
     <meta name="twitter:image"       content="https://portfolio.limaatec.com.br/img/og-image.jpg">
     <meta name="twitter:image:alt"   content="Logo de Lucas Lima, estudante de TI e desenvolvedor front-end">
 
-    <!-- =====================================================
-         FONTES — preconnect acelera o carregamento
-         ===================================================== -->
+    <!-- FONTES -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Orbitron:wght@500&display=swap" rel="stylesheet">
 
-
-    <!-- O "?v=2" é a versão do arquivo. Como o CSS e o JS ficam em cache por
-         1 ano (_headers), TROQUE o número (v=3, v=4...) sempre que alterar
-         style.css ou script.js, senão quem já visitou continua com o antigo.
-         Atualize também o mesmo número na lista do sw.js. -->
-    <link rel="stylesheet" href="css/style.css?v=2">
-    <!-- Sem JavaScript, as seções nunca ganhariam a classe que as mostra
-         (animação de entrada). Este estilo garante que tudo apareça. -->
+    <!-- CSS: ao alterar o arquivo, troque o ?v= aqui e no sw.js -->
+    <link rel="stylesheet" href="css/style.css?v=5">
     <noscript><style>.hidden, [data-animate] { opacity: 1; transform: none; }</style></noscript>
 
-    <!-- =====================================================
-         DADOS ESTRUTURADOS (Schema.org / JSON-LD)
-         Explicam ao Google, em formato de dados, quem é a pessoa
-         e qual é o site. O "@graph" junta os dois blocos:
-         - Person:  quem sou, foto, perfis (sameAs), onde estudei
-                    (alumniOf) e o que conheço (knowsAbout).
-         - WebSite: nome, endereço e idioma do site; o "about"
-                    aponta para a Person pelo "@id".
-         JSON não aceita comentários, por isso a explicação fica aqui.
-         Por privacidade, NÃO coloque telefone, e-mail ou endereço.
-         ===================================================== -->
+    <!-- DADOS ESTRUTURADOS (Schema.org): sem telefone, e-mail ou endereço -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -110,7 +75,7 @@
                         "name": "Uninter"
                     }
                 ],
-                "knowsAbout": ["HTML", "CSS", "JavaScript", "SEO", "Front-end", "SQL"]
+                "knowsAbout": ["HTML", "CSS", "JavaScript", "SEO", "Front-end", "SQL", "PostgreSQL", "Supabase"]
             },
             {
                 "@type": "WebSite",
@@ -126,19 +91,9 @@
 </head>
 <body>
 
-    <!-- Link "pular": fica escondido e aparece no primeiro Tab.
-         Leva direto ao conteúdo sem passar por todos os links do menu. -->
     <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
 
-    <!-- ============================================================
-         ÍCONES SVG (sprite) — cada <symbol> é um ícone desenhado uma vez.
-         Para usar um ícone em qualquer lugar da página:
-           <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg>
-         Desenhos do Font Awesome Free 6.5.1, licença CC BY 4.0
-         (https://fontawesome.com/license/free). Ficam direto no HTML para
-         não baixar a biblioteca inteira (CSS + 2 fontes) só por 7 ícones.
-         Ícone novo: copie o <path> do arquivo .svg do Font Awesome.
-    ============================================================ -->
+    <!-- ÍCONES SVG: Font Awesome Free 6.5.1, licença CC BY 4.0 -->
     <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
         <symbol id="i-github" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></symbol>
         <symbol id="i-linkedin" viewBox="0 0 448 512"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></symbol>
@@ -149,19 +104,13 @@
         <symbol id="i-code" viewBox="0 0 640 512"><path d="M392.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm80.6 120.1c-12.5 12.5-12.5 32.8 0 45.3L562.7 256l-89.4 89.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l112-112c12.5-12.5 12.5-32.8 0-45.3l-112-112c-12.5-12.5-32.8-12.5-45.3 0zm-306.7 0c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3l112 112c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l89.4-89.4c12.5-12.5 12.5-32.8 0-45.3z"/></symbol>
     </svg>
 
-    <!-- ============================================================
-         NAVBAR — barra de navegação fixa no topo
-         A ordem dos links segue a ordem das seções na página.
-         Projetos vem primeiro porque é o que o recrutador quer ver.
-    ============================================================ -->
+    <!-- NAVBAR -->
     <header class="navbar">
         <nav aria-label="Principal">
             <a href="#hero" class="logo" aria-label="Ir para o início">
                 <img src="img/logo.png" alt="" class="logo-img" width="160" height="160">
             </a>
 
-            <!-- Botão hamburger — visível apenas no mobile.
-                 aria-controls liga o botão à lista que ele abre/fecha. -->
             <button class="hamburger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
                 <span></span>
                 <span></span>
@@ -169,40 +118,32 @@
             </button>
 
             <ul class="nav-links" id="menu-principal">
-                <li><a href="#projetos">Projetos</a></li>
-                <li><a href="#habilidades">Habilidades</a></li>
-                <li><a href="#formacao">Formação</a></li>
                 <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#formacao">Formação</a></li>
+                <li><a href="#habilidades">Habilidades</a></li>
+                <li><a href="#projetos">Projetos</a></li>
                 <li><a href="#contato">Contato</a></li>
-                <!-- Botão destacado "Baixar CV" — aparece no desktop e no mobile -->
+                <li><a href="#servicos">Serviços</a></li>
                 <li class="nav-cta-item">
-                    <a href="img/cv-lucas-lima.pdf" download class="nav-cta">Baixar CV</a>
+                    <a href="img/cv-lucas-lima.pdf" download class="nav-cta">Baixar currículo</a>
                 </li>
             </ul>
         </nav>
     </header>
 
-    <!-- ============================================================
-         CONTEÚDO PRINCIPAL
-         O <main> começa no hero: é o primeiro conteúdo da página.
-    ============================================================ -->
+    <!-- CONTEÚDO PRINCIPAL -->
     <main id="conteudo" tabindex="-1">
 
-        <!-- ========================================================
-             HERO — primeira tela: quem sou, o que busco e 2 ações
-        ======================================================== -->
+        <!-- HERO -->
         <section id="hero" class="hero" aria-labelledby="hero-titulo">
             <div class="hero-content">
                 <p class="hero-greeting">Olá, eu sou</p>
                 <h1 id="hero-titulo" class="hero-name">Lucas Lima</h1>
 
-                <!-- Linha de cargo FIXA no HTML (Google e leitores de tela leem
-                     o texto completo). O cursor "|" é só enfeite, por isso aria-hidden. -->
                 <p class="hero-role">Estudante de TI | Front-End | Em busca de estágio<span class="cursor" aria-hidden="true">|</span></p>
 
-                <p class="hero-subtitle">Desenvolvo sites responsivos com HTML, CSS e JavaScript puros e quero crescer em front-end, back-end, dados, IA e engenharia de software.</p>
+                <p class="hero-subtitle">Desenvolvo sites responsivos com HTML, CSS e JavaScript puros, mas desejo crescer em qualquer área da tecnologia.</p>
 
-                <!-- Chips de interesse — só leitura, mostram as áreas que busco -->
                 <ul class="tag-list hero-chips" aria-label="Áreas de interesse">
                     <li>Front-end</li>
                     <li>Back-end</li>
@@ -212,19 +153,16 @@
                     <li>Engenharia de Software</li>
                 </ul>
 
-                <!-- Selo de disponibilidade -->
                 <!-- CONFIRMAR: modalidade (presencial, híbrido ou remoto), se quiser acrescentar. -->
                 <p class="hero-badge"><span class="hero-badge__dot" aria-hidden="true"></span>Disponível para estágio</p>
 
-                <!-- Ações: primária leva aos projetos, secundária baixa o CV -->
                 <div class="hero-cta">
                     <a href="#projetos" class="btn-primary">Ver projetos</a>
                     <a href="img/cv-lucas-lima.pdf" download class="btn-secondary">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-arrow-down"></use></svg> Baixar CV (PDF)
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-arrow-down"></use></svg> Baixar currículo (PDF)
                     </a>
                 </div>
 
-                <!-- Links só com ícone: o aria-label diz para onde levam -->
                 <div class="hero-social">
                     <a href="https://github.com/limaatec" target="_blank" rel="noopener noreferrer"
                        class="contact-icon" aria-label="GitHub de Lucas Lima">
@@ -240,17 +178,153 @@
 
         <div class="container">
 
-            <!-- ====================================================
-                 PROJETOS — logo depois do hero: é a maior prova do
-                 que eu sei fazer. Cada projeto é um <article>.
-            ==================================================== -->
+            <!-- SOBRE MIM -->
+            <section id="sobre" class="section-card hidden" aria-labelledby="sobre-titulo">
+                <h2 id="sobre-titulo" class="glow-text">Sobre mim</h2>
+                <div class="sobre-content">
+                    <div class="sobre-photo-wrap">
+                        <img src="img/perfil.webp" alt="Foto de Lucas Lima, estudante de TI e desenvolvedor front-end"
+                             class="sobre-photo" width="380" height="380" loading="lazy" decoding="async">
+                    </div>
+                    <div class="sobre-text">
+                        <p>Sou técnico em Informática pelo IFMT e curso Análise e Desenvolvimento de Sistemas na Uninter. Desenvolvo sites responsivos do zero com HTML, CSS e JavaScript, publicados na web para clientes reais. Busco meu primeiro estágio em TI para aprender na prática com um time e evoluir em front-end, back-end, dados ou engenharia de software.</p>
+
+                        <aside class="sobre-destaque" aria-label="Diferencial">
+                            <p>Também atuo como técnico de TI freelancer: suporte de hardware e software, Windows e Linux, backup e segurança. Gosto de resolver aquele problema esquisito que ninguém sabe explicar.</p>
+                        </aside>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FORMAÇÃO -->
+            <section id="formacao" class="section-card hidden" aria-labelledby="formacao-titulo">
+                <h2 id="formacao-titulo" class="glow-text">Formação</h2>
+
+                <h3 class="formacao-grupo">Acadêmica</h3>
+                <ul class="formacao-list">
+                    <li class="skill-item formacao-item" data-animate>
+                        <p class="formacao-curso">Tecnologia em Análise e Desenvolvimento de Sistemas (ADS)</p>
+                        <p class="formacao-inst">Uninter · 2026/2 – 2028</p>
+                        <span class="formacao-status">Cursando</span>
+                    </li>
+                    <li class="skill-item formacao-item" data-animate>
+                        <p class="formacao-curso">Técnico em Informática Integrado ao Ensino Médio</p>
+                        <p class="formacao-inst">IFMT · 2025</p>
+                        <span class="formacao-status">Concluído</span>
+                    </li>
+                </ul>
+
+                <h3 class="formacao-grupo">Cursos e certificações</h3>
+                <ul class="formacao-list">
+                    <li class="skill-item formacao-item" data-animate>
+                        <p class="formacao-curso">Introdução à Data Science e Inteligência Artificial</p>
+                        <p class="formacao-inst">Data Science Academy</p>
+                        <span class="formacao-status">Em andamento</span>
+                    </li>
+                    <li class="skill-item formacao-item" data-animate>
+                        <p class="formacao-curso">Inteligência Artificial Generativa</p>
+                        <p class="formacao-inst">ENAP</p>
+                        <span class="formacao-status">Concluído</span>
+                    </li>
+                    <li class="skill-item formacao-item" data-animate>
+                        <p class="formacao-curso">Aspectos Introdutórios de Business Intelligence</p>
+                        <p class="formacao-inst">FGV Online</p>
+                        <span class="formacao-status">Concluído</span>
+                    </li>
+                    <li class="skill-item formacao-item" data-animate>
+                        <p class="formacao-curso">Montagem e Manutenção de Computadores</p>
+                        <p class="formacao-inst">EGS Web Service</p>
+                        <span class="formacao-status">Concluído</span>
+                    </li>
+                    <li class="skill-item formacao-item" data-animate>
+                        <p class="formacao-curso">Inglês técnico e comunicação básica</p>
+                        <p class="formacao-inst">Fluency Academy</p>
+                        <span class="formacao-status">Em andamento</span>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- HABILIDADES -->
+            <section id="habilidades" class="section-card hidden" aria-labelledby="habilidades-titulo">
+                <h2 id="habilidades-titulo" class="glow-text">Habilidades</h2>
+                <p class="skills-intro"><strong>Na prática:</strong> já usei em projeto real. <strong>Em estudo:</strong> estou aprendendo agora.</p>
+                <div class="skills-grid">
+
+                    <div class="skill-item" data-animate>
+                        <h3>Front-end</h3>
+                        <p class="skill-status">Na prática</p>
+                        <ul class="tag-list">
+                            <li>HTML5</li>
+                            <li>CSS3</li>
+                            <li>JavaScript (ES6+)</li>
+                            <li>Design responsivo (mobile-first)</li>
+                            <li>SEO técnico</li>
+                            <li>Acessibilidade básica</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-item" data-animate>
+                        <h3>Dados e back-end</h3>
+                        <p class="skill-status">Na prática</p>
+                        <ul class="tag-list">
+                            <li>Lógica de programação</li>
+                            <li>SQL</li>
+                            <li>PostgreSQL</li>
+                            <li>Supabase (banco de dados e autenticação)</li>
+                            <li>Webhooks e integração de sistemas</li>
+                        </ul>
+                        <p class="skill-status">Formação</p>
+                        <ul class="tag-list">
+                            <li>Java e Programação Orientada a Objetos (curso técnico no IFMT)</li>
+                        </ul>
+                        <p class="skill-status skill-status--estudo">Em estudo</p>
+                        <ul class="tag-list tag-list--estudo">
+                            <li>Python</li>
+                            <li>Data Science e IA</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-item" data-animate>
+                        <h3>Suporte e infraestrutura de TI</h3>
+                        <p class="skill-status">Na prática</p>
+                        <ul class="tag-list">
+                            <li>Windows e Linux</li>
+                            <li>Hardware (montagem, upgrade, diagnóstico)</li>
+                            <li>Formatação de computadores</li>
+                            <li>Conceitos de redes</li>
+                            <li>Backup e recuperação de arquivos</li>
+                            <li>Remoção de malware</li>
+                            <li>Segurança da informação (boas práticas)</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-item" data-animate>
+                        <h3>Ferramentas</h3>
+                        <p class="skill-status">Na prática</p>
+                        <ul class="tag-list">
+                            <li>Git</li>
+                            <li>GitHub</li>
+                            <li>VS Code</li>
+                            <li>Cloudflare Pages</li>
+                            <li>Google Workspace (Planilhas e Apps Script)</li>
+                            <li>Pacote Office</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-item" data-animate>
+                        <h3>Idiomas</h3>
+                        <p>Inglês técnico e comunicação básica (Fluency Academy, em andamento)</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- PROJETOS -->
             <section id="projetos" class="section-card hidden" aria-labelledby="projetos-titulo">
                 <h2 id="projetos-titulo" class="glow-text">Projetos</h2>
                 <div class="projects-grid">
 
-                    <!-- Card: Site Clínica Médica MP -->
                     <article class="project-card" data-animate>
-                        <!-- Botão em volta da imagem: clique (ou Enter) amplia no lightbox -->
                         <button type="button" class="project-img-btn" aria-label="Ampliar imagem: Site Clínica Médica MP">
                             <img src="img/projetos/clinica-mp.webp"
                                  alt="Página inicial do site da Clínica Médica MP" class="project-img"
@@ -276,21 +350,12 @@
                                 <a href="https://clinicamedicamp.com.br" target="_blank" rel="noopener noreferrer" class="project-link">
                                     <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right-from-square"></use></svg> Ver projeto<span class="sr-only">: Site Clínica Médica MP (abre em nova aba)</span>
                                 </a>
-                                <!-- CONFIRMAR: nome do repositório deste projeto no GitHub. Não há repositório
-                                     público dele em github.com/limaatec hoje. Se o código puder ser público,
-                                     troque NOME-DO-REPO e descomente o botão abaixo; se for privado ou do
-                                     cliente, apague este bloco.
-                                <a href="https://github.com/limaatec/NOME-DO-REPO" target="_blank" rel="noopener noreferrer" class="project-link project-link--outline">
-                                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"></use></svg> Ver código<span class="sr-only">: Site Clínica Médica MP (abre em nova aba)</span>
-                                </a>
-                                -->
+                                <!-- CONFIRMAR: botão "Ver código" quando houver repositório público no GitHub -->
                             </div>
                         </div>
                     </article>
 
-                    <!-- Card: Mega Cartuchos Papelaria -->
                     <article class="project-card" data-animate>
-                        <!-- Botão em volta da imagem: clique (ou Enter) amplia no lightbox -->
                         <button type="button" class="project-img-btn" aria-label="Ampliar imagem: Mega Cartuchos Papelaria">
                             <img src="img/projetos/mega-cartuchos.webp"
                                  alt="Página inicial do site da Mega Cartuchos Papelaria" class="project-img"
@@ -317,216 +382,20 @@
                                 <a href="https://megacartuchospapelaria.com.br" target="_blank" rel="noopener noreferrer" class="project-link">
                                     <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right-from-square"></use></svg> Ver projeto<span class="sr-only">: Mega Cartuchos Papelaria (abre em nova aba)</span>
                                 </a>
-                                <!-- CONFIRMAR: nome do repositório deste projeto no GitHub. Não há repositório
-                                     público dele em github.com/limaatec hoje. Se o código puder ser público,
-                                     troque NOME-DO-REPO e descomente o botão abaixo; se for privado ou do
-                                     cliente, apague este bloco.
-                                <a href="https://github.com/limaatec/NOME-DO-REPO" target="_blank" rel="noopener noreferrer" class="project-link project-link--outline">
-                                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"></use></svg> Ver código<span class="sr-only">: Mega Cartuchos Papelaria (abre em nova aba)</span>
-                                </a>
-                                -->
+                                <!-- CONFIRMAR: botão "Ver código" quando houver repositório público no GitHub -->
                             </div>
                         </div>
                     </article>
 
-                    <!-- ================================================
-                         MODELO DE CARD — copie o bloco abaixo (sem os
-                         marcadores de comentário) quando tiver um projeto novo.
-
-                         - aria-label do botão da imagem: "Ampliar imagem: " + nome.
-                         - <img src>: screenshot em .webp na pasta img/projetos/,
-                           com 1280x800 px e menos de 120 KB.
-                         - alt: descreva o que aparece na imagem.
-                         - width/height: tamanho real da imagem (evita "pulo" na tela).
-                         - <h3>: nome do projeto.
-                         - .project-desc: 1 frase dizendo o que é o projeto.
-                         - .project-role: o seu papel no projeto.
-                         - "O que eu fiz": 2 itens curtos, com o que VOCÊ fez.
-                         - .project-tags: tecnologias usadas (1 <li> por tecnologia).
-                         - "Ver projeto": link do site no ar. O texto dentro do
-                           .sr-only só é lido por leitores de tela.
-                         - "Ver código": link do repositório. Apague se for privado.
-
-                    <article class="project-card" data-animate>
-                        <button type="button" class="project-img-btn" aria-label="Ampliar imagem: NOME DO PROJETO">
-                            <img src="img/projetos/NOME-DO-ARQUIVO.webp"
-                                 alt="Página inicial do site NOME DO PROJETO" class="project-img"
-                                 width="1280" height="800" loading="lazy" decoding="async">
-                        </button>
-                        <div class="project-body">
-                            <h3>NOME DO PROJETO</h3>
-                            <p class="project-desc">Uma frase dizendo o que é o projeto.</p>
-                            <p class="project-role"><strong>Papel:</strong> Desenvolvimento front-end e publicação</p>
-                            <div class="project-done">
-                                <p class="project-label">O que eu fiz</p>
-                                <ul>
-                                    <li>Primeira coisa que eu fiz</li>
-                                    <li>Segunda coisa que eu fiz</li>
-                                </ul>
-                            </div>
-                            <ul class="project-tags" aria-label="Tecnologias usadas">
-                                <li>HTML5</li>
-                                <li>CSS3</li>
-                                <li>JavaScript</li>
-                            </ul>
-                            <div class="project-links">
-                                <a href="https://ENDERECO-DO-SITE" target="_blank" rel="noopener noreferrer" class="project-link">
-                                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right-from-square"></use></svg> Ver projeto<span class="sr-only">: NOME DO PROJETO (abre em nova aba)</span>
-                                </a>
-                                <a href="https://github.com/limaatec/NOME-DO-REPO" target="_blank" rel="noopener noreferrer" class="project-link project-link--outline">
-                                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"></use></svg> Ver código<span class="sr-only">: NOME DO PROJETO (abre em nova aba)</span>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-                    ================================================ -->
-
                 </div>
             </section>
 
-            <!-- ====================================================
-                 HABILIDADES — tags agrupadas, sem barras de porcentagem.
-                 Cada grupo separa o que já usei ("Na prática") do que
-                 ainda estou aprendendo ("Em estudo"), para ser honesto.
-            ==================================================== -->
-            <section id="habilidades" class="section-card hidden" aria-labelledby="habilidades-titulo">
-                <h2 id="habilidades-titulo" class="glow-text">Habilidades</h2>
-                <p class="skills-intro"><strong>Na prática:</strong> já usei em projeto real. <strong>Em estudo:</strong> estou aprendendo agora.</p>
-                <!-- Ordem dos grupos: os 3 maiores primeiro, para ficarem na mesma
-                     linha da grade no desktop; Ferramentas e Idiomas (menores) depois. -->
-                <div class="skills-grid">
-
-                    <!-- Grupo: Front-end -->
-                    <div class="skill-item" data-animate>
-                        <h3>Front-end</h3>
-                        <p class="skill-status">Na prática</p>
-                        <ul class="tag-list">
-                            <li>HTML5</li>
-                            <li>CSS3</li>
-                            <li>JavaScript (ES6+)</li>
-                            <li>Design responsivo (mobile-first)</li>
-                            <li>SEO técnico</li>
-                            <li>Acessibilidade básica</li>
-                        </ul>
-                    </div>
-
-                    <!-- Grupo: Dados e back-end -->
-                    <div class="skill-item" data-animate>
-                        <h3>Dados e back-end</h3>
-                        <p class="skill-status">Na prática</p>
-                        <ul class="tag-list">
-                            <li>Lógica de programação</li>
-                            <li>SQL (noções)</li>
-                        </ul>
-                        <!-- CONFIRMAR: nível real de Java/POO e SQL antes de publicar. -->
-                        <p class="skill-status">Formação</p>
-                        <ul class="tag-list">
-                            <li>Java e Programação Orientada a Objetos (curso técnico no IFMT)</li>
-                        </ul>
-                        <!-- CONFIRMAR: citar tecnologias específicas em estudo (ex.: Python, Supabase). -->
-                        <p class="skill-status skill-status--estudo">Em estudo</p>
-                        <ul class="tag-list tag-list--estudo">
-                            <li>Conceitos de dados</li>
-                            <li>Back-end</li>
-                            <li>IA</li>
-                        </ul>
-                    </div>
-
-                    <!-- Grupo: Suporte e infraestrutura de TI -->
-                    <div class="skill-item" data-animate>
-                        <h3>Suporte e infraestrutura de TI</h3>
-                        <p class="skill-status">Na prática</p>
-                        <ul class="tag-list">
-                            <li>Windows e Linux</li>
-                            <li>Hardware (montagem, upgrade, diagnóstico)</li>
-                            <li>Backup e recuperação de arquivos</li>
-                            <li>Remoção de malware</li>
-                            <li>Segurança da informação (boas práticas)</li>
-                        </ul>
-                    </div>
-
-                    <!-- Grupo: Ferramentas -->
-                    <div class="skill-item" data-animate>
-                        <h3>Ferramentas</h3>
-                        <p class="skill-status">Na prática</p>
-                        <ul class="tag-list">
-                            <li>Git</li>
-                            <li>GitHub</li>
-                            <li>VS Code</li>
-                            <li>Cloudflare Pages</li>
-                            <li>Excel (automação de rotinas)</li>
-                        </ul>
-                    </div>
-
-                    <!-- Grupo: Idiomas (texto simples, sem tags) -->
-                    <div class="skill-item" data-animate>
-                        <h3>Idiomas</h3>
-                        <p>Inglês técnico e comunicação básica (Fluency Academy, em andamento)</p>
-                    </div>
-
-                </div>
-            </section>
-
-            <!-- ====================================================
-                 FORMAÇÃO — faixa compacta com 4 itens
-                 (não é um currículo completo; o CV em PDF tem os detalhes)
-            ==================================================== -->
-            <section id="formacao" class="section-card hidden" aria-labelledby="formacao-titulo">
-                <h2 id="formacao-titulo" class="glow-text">Formação</h2>
-                <!-- CONFIRMAR: ano de conclusão do técnico no IFMT e período previsto do ADS, se quiser exibir. -->
-                <ul class="formacao-list">
-                    <li class="skill-item formacao-item" data-animate>
-                        <p class="formacao-curso">Técnico em Informática</p>
-                        <p class="formacao-inst">IFMT</p>
-                        <span class="formacao-status">Concluído</span>
-                    </li>
-                    <li class="skill-item formacao-item" data-animate>
-                        <p class="formacao-curso">Análise e Desenvolvimento de Sistemas</p>
-                        <p class="formacao-inst">Uninter</p>
-                        <span class="formacao-status">Cursando</span>
-                    </li>
-                    <li class="skill-item formacao-item" data-animate>
-                        <p class="formacao-curso">Montagem e Manutenção de Computadores</p>
-                        <span class="formacao-status">Certificado</span>
-                    </li>
-                    <li class="skill-item formacao-item" data-animate>
-                        <p class="formacao-curso">Inglês</p>
-                        <p class="formacao-inst">Fluency Academy</p>
-                        <span class="formacao-status">Em andamento</span>
-                    </li>
-                </ul>
-            </section>
-
-            <!-- ====================================================
-                 SOBRE MIM — texto curto + o diferencial de suporte de TI
-            ==================================================== -->
-            <section id="sobre" class="section-card hidden" aria-labelledby="sobre-titulo">
-                <h2 id="sobre-titulo" class="glow-text">Sobre mim</h2>
-                <div class="sobre-content">
-                    <div class="sobre-photo-wrap">
-                        <img src="img/perfil.webp" alt="Foto de Lucas Lima, estudante de TI e desenvolvedor front-end"
-                             class="sobre-photo" width="380" height="380" loading="lazy" decoding="async">
-                    </div>
-                    <div class="sobre-text">
-                        <p>Sou técnico em Informática pelo IFMT e curso Análise e Desenvolvimento de Sistemas na Uninter. Desenvolvo sites responsivos do zero com HTML, CSS e JavaScript, publicados na web para clientes reais. Busco meu primeiro estágio em TI para aprender na prática com um time e evoluir em front-end, back-end, dados ou engenharia de software.</p>
-
-                        <!-- Destaque: o diferencial que vai além do desenvolvimento -->
-                        <aside class="sobre-destaque" aria-label="Diferencial">
-                            <p>Também atuo como técnico de TI freelancer: suporte de hardware e software, Windows e Linux, backup e segurança. Gosto de resolver aquele problema esquisito que ninguém sabe explicar.</p>
-                        </aside>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ====================================================
-                 CONTATO — canais na ordem de preferência
-            ==================================================== -->
+            <!-- CONTATO -->
             <section id="contato" class="section-card hidden" aria-labelledby="contato-titulo">
                 <h2 id="contato-titulo" class="glow-text">Vamos conversar?</h2>
                 <p class="contact-intro">Estou aberto a oportunidades de estágio. Me chame por um destes canais.</p>
                 <address>
                     <div class="contact-icons">
-                        <!-- WhatsApp com mensagem pronta (texto codificado para URL) -->
                         <a href="https://wa.me/5565999408781?text=Ol%C3%A1%20Lucas%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20uma%20oportunidade%20de%20est%C3%A1gio."
                            target="_blank" rel="noopener noreferrer"
                            class="contact-icon" aria-label="WhatsApp de Lucas Lima">
@@ -550,7 +419,18 @@
                 </address>
                 <div class="cv-cta">
                     <a href="img/cv-lucas-lima.pdf" download class="curriculo-cta__btn">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-arrow-down"></use></svg> Baixar CV (PDF)
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-arrow-down"></use></svg> Baixar currículo (PDF)
+                    </a>
+                </div>
+            </section>
+
+            <!-- SERVIÇOS -->
+            <section id="servicos" class="section-card hidden" aria-labelledby="servicos-titulo">
+                <h2 id="servicos-titulo" class="glow-text">Meu site de serviços</h2>
+                <p class="contact-intro">Desenvolvi e mantenho o limaatec.com.br, o site onde ofereço criação de sites. Clique no botão abaixo para ver como funciona na prática.</p>
+                <div class="cv-cta">
+                    <a href="https://limaatec.com.br/" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right-from-square"></use></svg> Visitar o site<span class="sr-only">: limaatec.com.br (abre em nova aba)</span>
                     </a>
                 </div>
             </section>
@@ -558,21 +438,17 @@
         </div>
     </main>
 
-    <!-- RODAPÉ — texto fixo (o ano é trocado à mão) -->
+    <!-- RODAPÉ -->
     <footer>
-        <p>&copy; 2026 Lucas Lima. Estudante de TI | Front-End.</p>
+        <p>&copy; 2026 Lucas Lima. Estudante de TI | Front&#8209;End.</p>
     </footer>
 
-    <!-- MODAL — lightbox para ampliar as imagens dos projetos.
-         Fecha no "×", clicando fora ou com ESC. Enquanto aberto, o foco do
-         teclado fica preso no botão Fechar (ver js/script.js).
-         O src e o alt da imagem são preenchidos pelo JS ao abrir. -->
+    <!-- MODAL (lightbox das imagens dos projetos) -->
     <div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-label="Imagem ampliada do projeto">
         <button type="button" class="modal-close" id="modalClose" aria-label="Fechar">&times;</button>
         <img class="modal-img" id="modalImg" alt="" width="1280" height="800">
     </div>
 
-    <!-- defer: baixa o JS em paralelo e só executa depois do HTML pronto -->
     <script src="js/script.js?v=2" defer></script>
 </body>
 </html>

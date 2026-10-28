@@ -1,18 +1,14 @@
 // ============================================================
-// SERVICE WORKER — guarda os arquivos no aparelho (PWA / offline)
+// SERVICE WORKER (PWA / offline)
 // ============================================================
 
-// Nome do cache. TROQUE o número (v14, v15...) a cada deploy que mude
-// algum arquivo da lista abaixo: o navegador apaga o cache antigo
-// e baixa tudo de novo.
-const CACHE = 'portfolio-v13';
+// Troque a versão a cada deploy que mude algum arquivo da lista
+const CACHE = 'portfolio-v16';
 
-// Arquivos guardados na instalação. Se UM deles não existir, a
-// instalação inteira falha — confira os caminhos ao mudar algo.
-// CSS e JS com o mesmo "?v=" usado no index.html.
+// Se um arquivo da lista não existir, a instalação inteira falha
 const FILES = [
     '/',
-    '/css/style.css?v=2',
+    '/css/style.css?v=5',
     '/js/script.js?v=2',
     '/manifest.json',
     '/img/logo.png',
@@ -23,15 +19,13 @@ const FILES = [
     '/img/cv-lucas-lima.pdf'
 ];
 
-// Instalação: baixa e guarda a lista de arquivos
 self.addEventListener('install', (e) => {
     e.waitUntil(
         caches.open(CACHE).then((cache) => cache.addAll(FILES))
     );
-    self.skipWaiting(); // ativa a versão nova sem esperar fechar as abas
+    self.skipWaiting();
 });
 
-// Ativação: apaga caches de versões antigas
 self.addEventListener('activate', (e) => {
     e.waitUntil(
         caches.keys().then((keys) =>
@@ -42,11 +36,9 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
-    // Só trata leituras (GET); o resto vai direto para a rede
     if (e.request.method !== 'GET') return;
 
-    // Páginas (HTML): REDE PRIMEIRO. Assim o texto novo aparece logo
-    // depois do deploy; o cache só é usado quando está sem internet.
+    // HTML: rede primeiro (cache só quando estiver offline)
     if (e.request.mode === 'navigate') {
         e.respondWith(
             fetch(e.request).catch(() => caches.match('/'))
@@ -54,7 +46,7 @@ self.addEventListener('fetch', (e) => {
         return;
     }
 
-    // Demais arquivos (CSS, JS, imagens): CACHE PRIMEIRO, mais rápido
+    // CSS, JS e imagens: cache primeiro
     e.respondWith(
         caches.match(e.request).then((cached) => cached || fetch(e.request))
     );
