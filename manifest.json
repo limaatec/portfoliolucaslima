@@ -1,6 +1,6 @@
 {
   "name": "Lucas Lima | Portfólio",
-  "short_name": "Limaa.tec",
+  "short_name": "Lucas Lima",
   "description": "Portfólio de Lucas Lima, estudante de TI e desenvolvedor front-end em busca de estágio.",
   "start_url": "/",
   "display": "standalone",
@@ -9,7 +9,7 @@
   "theme_color": "#00d4ff",
   "icons": [
     {
-      "src": "img/icon-512.png",
+      "src": "img/icon-lt-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"

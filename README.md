@@ -16,10 +16,10 @@ portfoliolucas/
 ├── js/
 │   └── script.js               # Menu mobile, animações de entrada, lightbox
 ├── img/
-│   ├── logo.png                # Favicon / logo da navbar
-│   ├── logo-lucas-lima.png     # Logo em alta resolução
-│   ├── icon-512.png            # Ícone do app instalável (512×512)
-│   ├── og-image.jpg            # Imagem de prévia em redes sociais (1200×630)
+│   ├── logo-lt.png             # Logo da navbar (símbolo LT Sistemas, 160×160)
+│   ├── favicon-lt.png          # Favicon (símbolo sobre fundo azul-marinho, 192×192)
+│   ├── icon-lt-512.png         # Ícone do app instalável (512×512)
+│   ├── og-image-lt.jpg         # Imagem de prévia em redes sociais (1200×630)
 │   ├── perfil.webp             # Foto usada na seção "Sobre mim"
 │   ├── cv-lucas-lima.pdf       # Currículo para download
 │   └── projetos/               # Screenshots dos projetos (1280×800, .webp)
@@ -71,7 +71,7 @@ portfoliolucas/
 ### SEO / Compartilhamento
 
 - Title, description, canonical e `robots`
-- Open Graph e Twitter Card (`img/og-image.jpg`)
+- Open Graph e Twitter Card (`img/og-image-lt.jpg`)
 - Dados estruturados Schema.org (`Person` + `WebSite`)
 - `robots.txt` e `sitemap.xml` na raiz
 

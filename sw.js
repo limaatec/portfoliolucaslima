@@ -3,7 +3,7 @@
 // ============================================================
 
 // Troque a versão a cada deploy que mude algum arquivo da lista
-const CACHE = 'portfolio-v16';
+const CACHE = 'portfolio-v17';
 
 // Se um arquivo da lista não existir, a instalação inteira falha
 const FILES = [
@@ -11,8 +11,9 @@ const FILES = [
     '/css/style.css?v=5',
     '/js/script.js?v=2',
     '/manifest.json',
-    '/img/logo.png',
-    '/img/icon-512.png',
+    '/img/logo-lt.png',
+    '/img/favicon-lt.png',
+    '/img/icon-lt-512.png',
     '/img/perfil.webp',
     '/img/projetos/clinica-mp.webp',
     '/img/projetos/mega-cartuchos.webp',
